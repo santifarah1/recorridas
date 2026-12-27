@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ggp7DGLR9VgFg+vtgbeScn6Vwu9jZY8Bo4zLfLoYDfs=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qX7jMVL14uKS2bpBF6p4hsvn7ux9zPlPGXqDMUWE8Uo=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -556,7 +556,9 @@ addEventListener('storage',e=>{if(e.key!=CLAVE||!e.newValue)return;let n;try{n=s
   if(nv.length&&nv.length<5)for(const v of nv){nuevas.add(v.id);recien.add(v.lugar);avisar(full(lugar(v.lugar))+': '+v.quien+' cargó una visita.')}
   const f=document.activeElement;if(f&&/^(busO|busD?)$/.test(f.id)||!f?.matches?.('input,textarea,select'))if(!$('#dlg').open){const id=f?.id,y=scrollY;pintar();scrollTo(0,y);if(/^bus/.test(id))$('#'+id)?.focus()}});
 /* ===== 7. Arranque ===== */
-history.replaceState(V,'');pintar();setTimeout(ofrecer,900);
+/* Al recargar, sigue en la pantalla donde estaba. Al abrir el link de nuevo, arranca en la de inicio. */
+if(history.state&&Object.hasOwn(P,history.state.v||''))V=history.state;
+pintar();history.replaceState(V,'');setTimeout(ofrecer,900);
 try{navigator.storage?.persist?.()}catch{}
 if('serviceWorker'in navigator&&isSecureContext&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

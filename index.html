@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qX7jMVL14uKS2bpBF6p4hsvn7ux9zPlPGXqDMUWE8Uo=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F5GfA1npegKNNWcl+4RWGXaKRVyjdH3iqfH4w2gSqBw=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -60,6 +60,7 @@ nav [aria-current]{background:var(--marca);color:#fff}nav [aria-current] svg{fil
 dialog{border:0;border-radius:var(--r3);padding:var(--s5);width:min(440px,calc(100vw - 32px));background:var(--fondo);color:var(--texto)}dialog::backdrop{background:rgba(8,14,28,.6)}dialog p{margin:var(--s3) 0 var(--s5)}
 @media(hover:hover) and (pointer:fine){.it:hover,.tr:hover{background:var(--hund)}.b:hover{filter:brightness(1.08)}.lk:hover{text-decoration:underline}nav button:hover{text-decoration:underline}}
 /* Usuarios */
+.qf{border:0;padding:0;margin:var(--s4) 0 0}.qf .cp{padding:0;margin-top:0}.qf label.cp{margin-top:var(--s4)}
 #vp{background:var(--alerta-f);color:var(--alerta-t);padding:var(--s2) var(--s4);display:flex;flex-wrap:wrap;gap:0 var(--s4);align-items:center;grid-column:1/-1}#vp .lk{color:inherit;text-decoration:underline}
 .us{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--linea)}.us select{min-width:132px;width:auto}.us .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 var(--s5)}.us.off h3{color:var(--sec)}
 .rl{width:100%;border-collapse:collapse;margin-top:var(--s3)}.rl th,.rl td{padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--linea);text-align:left;font-size:var(--t-sm)}.rl thead th{border-bottom:2px solid var(--texto)}.rl .no{color:var(--sec)}.rl td{font-weight:650}
@@ -140,7 +141,7 @@ const TIPOS0=()=>[{id:'aire',nom:'Aire acondicionado',ctl:[...AIRE]},{id:'piso',
 /* Qué puede hacer cada rol. Hoy solo cambia lo que se ve; cuando haya cuentas, esto mismo se controla en el servidor. */
 const ROLES={jefe:{nom:'Jefe',de:'Todo',puede:['ver','cargar','oficina','admin']},tecnico:{nom:'Técnico',de:'Carga visitas y roturas',puede:['ver','cargar']},ver:{nom:'Solo ver',de:'Mira y baja informes',puede:['ver','oficina']}};
 const PIDE={visita:'cargar',equipos:'cargar',oficina:'oficina',ajustes:'admin',usuarios:'admin',lugares:'admin',lugarEd:'admin',pegar:'admin',controles:'admin',copia:'admin',borrar:'admin',
-  fin:'cargar',tirar:'cargar',corregir:'cargar',tipoV:'cargar',est:'cargar',todoOk:'cargar',sinFoto:'cargar',mas:'cargar',menos:'cargar',quitar:'cargar',reponer:'cargar',rotura:'cargar',arreglar:'cargar',reabrir:'cargar',quienT:'cargar',
+  fin:'cargar',tirar:'cargar',corregir:'cargar',tipoV:'cargar',est:'cargar',todoOk:'cargar',sinFoto:'cargar',mas:'cargar',menos:'cargar',quitar:'cargar',reponer:'cargar',rotura:'cargar',arreglar:'cargar',reabrir:'cargar',quienT:'cargar',otroT:'cargar',otroOk:'cargar',
   borrarV:'admin',lugarNuevo:'admin',lugarFuera:'admin',lugarVuelve:'admin',agregarL:'admin',ver:'admin',tipoN:'admin',bajarC:'admin',limpiar:'admin',uNuevo:'admin',uPausa:'admin',uQuita:'admin',uComo:'admin'};
 const MARCAS=['BGH','Carrier','Surrey','Samsung','LG','Midea','Daikin','Hitachi','Philco','Electra','TCL','Hisense','Noblex','Whirlpool','Peisa','Baxi','Orbis','Caldaia'];
 const $=s=>document.querySelector(s);
@@ -257,7 +258,7 @@ addEventListener('appinstalled',()=>{pedido=null;recordar('nunca');if($('#ins').
 $('#ins').addEventListener('cancel',()=>recordar(iso()));
 
 /* ===== 4. Pantallas ===== */
-let V={v:matchMedia('(min-width:960px)').matches?'oficina':'recorrida'},fil='faltan',bus='',busO='',soloF=false,mesO=mes(iso()),nuevas=new Set,recien=new Set,quitado=null,previa=null,rn={l:'',e:'',t:''};
+let V={v:matchMedia('(min-width:960px)').matches?'oficina':'recorrida'},fil='faltan',bus='',busO='',soloF=false,mesO=mes(iso()),nuevas=new Set,recien=new Set,otro=false,quitado=null,previa=null,rn={l:'',e:'',t:''};
 const volver=(t,o)=>`<button class="lk" data-ir="${o.v}" ${o.id?`data-id="${o.id}"`:''}>Volver a ${t}</button>`;
 const filaL=l=>{const h=hecha(l.id);return`<button class="it ${h&&l.frec=='mes'?'ya':''}" data-a="abrir" data-id="${l.id}"><i class="num">${l.num}</i><span><strong>${x(full(l))}</strong><span class="sm">${h?'Hecha el '+fe(h.fecha):pl(eqs(l.id).length,'equipo','equipos')}${empezada(l.id)?'. Visita sin terminar':''}</span>${rota(l.id)?' <span class="al">Rotura pendiente</span>':''}</span></button>`};
 const hora=v=>v.creado.slice(0,10)==v.fecha&&!v.creado.endsWith('T00:00')?v.creado.slice(11):'';
@@ -271,6 +272,13 @@ function tablero(ms){
   const b=(l,solo)=>{const h=hecha(l.id),r=rota(l.id);return`<button data-a="abrir" data-id="${l.id}" class="${h?'ok ':''}${r?'mal ':''}${recien.has(l.id)&&h?'ya ':''}${q&&!norm(l.num+' '+full(l)).includes(q)?'no':''}" title="${x(full(l))}" aria-label="${l.num}, ${x(full(l))}${h?', hecha':', falta'}${r?', con rotura':''}"><span class="n num">${l.num}</span><span class="s">${l.num}. ${x(solo?full(l):l.sede||l.nombre)}</span><span class="d num">${r?'Rotura'+(h?', hecha':''):h?'Hecha el '+fe(h.fecha).slice(0,5):'Falta'}</span></button>`};
   const una=g.length==1&&!u.length;
   return g.map(a=>`<div class="g ${una?'sin':''}"><h3>${x(a[0].nombre)}</h3><div class="gt">${a.map(l=>b(l)).join('')}</div></div>`).join('')+(u.length?`<div class="g sin"><h3>Otros</h3><div class="gt">${u.map(l=>b(l,1)).join('')}</div></div>`:'');
+}
+/* Con técnicos cargados se eligen con botones. Si no hay ninguno, se escribe. */
+function quienes(b){
+  const t=E.usuarios.filter(u=>u.activo&&u.rol=='tecnico').map(u=>u.nombre);
+  if(!t.length)return`<label class="cp" for="bq">¿Quiénes fueron?</label><input type="text" id="bq" data-b="quien" maxlength="200" autocomplete="off" value="${x(b.quien)}" placeholder="Nombres de los técnicos">`;
+  const q=partes(b.quien),h=n=>q.some(p=>norm(p)==norm(n)),n=[...t,...q.filter(p=>!t.some(u=>norm(u)==norm(p)))];
+  return`<fieldset class="qf"><legend class="cp">¿Quiénes fueron?</legend><div class="chips">${n.map(p=>`<button data-a="quienT" data-n="${x(p)}" aria-pressed="${h(p)}">${x(p)}</button>`).join('')}${otro?'':'<button data-a="otroT">Otra persona</button>'}</div>${otro?`<label class="cp" for="bo">Nombre de la otra persona</label><div class="fila"><input type="text" id="bo" maxlength="60" autocomplete="off" enterkeyhint="done"><button class="b s" style="flex:none" data-a="otroOk">Agregar</button></div>`:''}</fieldset>`;
 }
 const P={
 recorrida(){
@@ -299,7 +307,7 @@ visita(){
   ${h.length?`<details><summary>Historial (${h.length})</summary><ul>${h.slice(0,12).map(o=>`<li>${fe(o.f)}. ${x(o.t)}</li>`).join('')}</ul></details>`:''}</section>`}).join('')||'<p class="nota" style="margin-top:16px">Este lugar no tiene equipos cargados.</p>'}</div>
   <button class="b s" style="margin-top:8px" data-ir="equipos" data-id="${l.id}">Agregar o corregir equipos</button>
   <section class="eq campos"><label class="cp" for="btr" style="margin-top:0">Reparaciones y otros trabajos</label><textarea id="btr" data-b="trabajos" rows="3" maxlength="4000" placeholder="Ej.: cambio de correa, repuesto usado">${x(b.trabajos)}</textarea>
-  <label class="cp" for="bq">¿Quiénes fueron?</label>${(()=>{const t=E.usuarios.filter(u=>u.activo&&u.rol=='tecnico'),q=partes(b.quien).map(norm);return t.length?`<div class="chips" style="margin-bottom:8px">${t.map(u=>`<button data-a="quienT" data-id="${u.id}" aria-pressed="${q.includes(norm(u.nombre))}">${x(u.nombre)}</button>`).join('')}</div>`:''})()}<input type="text" id="bq" data-b="quien" maxlength="200" autocomplete="off" value="${x(b.quien)}" placeholder="Nombres de los técnicos"><label class="cp" for="br">¿Quién los recibió?</label><input type="text" id="br" data-b="recibio" maxlength="200" autocomplete="off" value="${x(b.recibio)}" placeholder="Nombre y apellido" enterkeyhint="done"></section>
+  ${quienes(b)}<label class="cp" for="br">¿Quién los recibió?</label><input type="text" id="br" data-b="recibio" maxlength="200" autocomplete="off" value="${x(b.recibio)}" placeholder="Nombre y apellido" enterkeyhint="done"></section>
   <p class="err" id="err" role="alert"></p><div class="pila" style="margin-top:8px"><button class="b" data-a="fin">${b.edita?'Guardar cambios':'Terminar visita'}</button><button class="lk al" data-a="tirar">${b.edita?'Descartar los cambios':'Descartar lo cargado'}</button></div>`},
 informe(){
   const v=E.visitas.find(v=>v.id==V.id),l=lugar(v.lugar);
@@ -371,7 +379,7 @@ function pintar(arriba){
 /* Saca de la pantalla lo que el rol no puede usar. */
 function permisos(){const u=verComo(),b=$('#vp');b.hidden=!u;if(u)b.innerHTML=`<span>Estás viendo la app como <strong>${x(u.nombre)}</strong> (${ROLES[u.rol].nom.toLowerCase()}).</span><button class="lk" data-a="uSalir">Volver a jefe</button>`;
   document.querySelectorAll('nav [data-ir],#v [data-ir],#v [data-a]').forEach(e=>{if(e.closest('nav'))e.hidden=!puede(e.dataset.ir);else if(!puede(e.dataset.ir||e.dataset.a))e.remove()})}
-function ir(v,reemplaza){if(!puede(v.v))return avisar('Ese permiso no lo tiene este usuario.');V=v;quitado=null;if(v.v!='pegar')previa=null;history[reemplaza?'replaceState':'pushState'](v,'');pintar(true)}
+function ir(v,reemplaza){if(!puede(v.v))return avisar('Ese permiso no lo tiene este usuario.');V=v;quitado=null;otro=false;if(v.v!='pegar')previa=null;history[reemplaza?'replaceState':'pushState'](v,'');pintar(true)}
 let tt;function avisar(t){$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',5000)}
 const error=(t,i)=>{const e=$('#err');if(e){e.textContent=t;(i&&$(i)||e).scrollIntoView({block:'center'})}else avisar(t)};
 function preguntar(t,p,si){const d=$('#dlg');$('#dt').textContent=t;$('#dp').textContent=p;$('#dsi').textContent=si;d.showModal();return new Promise(ok=>{const f=r=>{ok(r);if(d.open)d.close()};$('#dsi').onclick=()=>f(true);$('#dno').onclick=()=>f(false);d.oncancel=()=>ok(false)})}
@@ -476,10 +484,13 @@ const prox=(l,t)=>1+Math.max(0,...E.equipos.filter(e=>e.lugar==l&&e.tipo==t).map
 const altaEq=(l,t)=>E.equipos.push({id:uid(),lugar:l,tipo:t,num:prox(l,t),ubic:'',marca:'',activo:true});
 const altaL=(nombre,sede)=>{const l={id:uid(),num:1+Math.max(0,...activos().map(l=>l.num)),nombre,sede,frec:'mes',activo:true};E.lugares.push(l);return l};
 function quitar(e){e.activo=false;quitado=e.id;guardar();pintar(true)}
+function sumarOtro(){const t=$('#bo')?.value||'',b=borr(V.id),a=partes(b.quien);for(const n of partes(t))if(!a.some(p=>norm(p)==norm(n)))a.push(n);b.quien=juntar(a)}
 const ultimoJefe=u=>u.rol=='jefe'&&u.activo&&E.usuarios.filter(o=>o.rol=='jefe'&&o.activo).length==1;
 const A={
   async instalar(){const p=pedido;if(!p)return;pedido=null;$('#ins').close();p.prompt();const r=await p.userChoice;recordar(r.outcome=='accepted'?'nunca':iso());if(V.v=='instalar')pintar()},
-  quienT(d){const b=borr(V.id),n=E.usuarios.find(u=>u.id==d.id).nombre,a=partes(b.quien),k=a.findIndex(p=>norm(p)==norm(n));k<0?a.push(n):a.splice(k,1);b.quien=juntar(a);guardar();pintar()},
+  quienT(d){const b=borr(V.id),a=partes(b.quien),k=a.findIndex(p=>norm(p)==norm(d.n));k<0?a.push(d.n):a.splice(k,1);b.quien=juntar(a);guardar();pintar()},
+  otroT(){otro=true;pintar();$('#bo').focus()},
+  otroOk(){sumarOtro();otro=false;guardar();pintar()},
   uNuevo(){const n=$('#un').value.trim();if(!n)return error('Escribí el nombre.');if(E.usuarios.some(u=>norm(u.nombre)==norm(n)))return error('Ya hay alguien con ese nombre. Sumale el apellido.');E.usuarios.push({id:uid(),nombre:n,rol:$('#uo').value,activo:true});guardar();pintar();avisar('Se agregó a '+n+'.')},
   uPausa(d){const u=E.usuarios.find(u=>u.id==d.id);if(u.activo&&ultimoJefe(u))return avisar('Tiene que quedar al menos un jefe activo.');u.activo=!u.activo;guardar();pintar()},
   async uQuita(d){const u=E.usuarios.find(u=>u.id==d.id);if(ultimoJefe(u))return avisar('Tiene que quedar al menos un jefe activo.');if(!await preguntar('¿Quitar a '+u.nombre+'?','Las visitas que hizo quedan con su nombre. Si es por un tiempo, conviene pausarlo.','Quitar'))return;E.usuarios=E.usuarios.filter(o=>o!=u);guardar();pintar()},
@@ -492,6 +503,7 @@ const A={
   todoOk(d){bEq(V.id,d.id).ok=[...tipo(equipo(d.id).tipo).ctl];guardar();pintar()},
   sinFoto(d){bEq(V.id,d.id).foto='';guardar();pintar()},
   fin(){
+    sumarOtro();
     const l=lugar(V.id),b=borr(l.id),L=eqs(l.id),t=todos(l.id),us=t?L:L.filter(e=>{const q=bEq(l.id,e.id);return q.estado||q.ok.length}),sin=us.find(e=>!bEq(l.id,e.id).estado),mudo=us.find(e=>bEq(l.id,e.id).estado=='mal'&&!bEq(l.id,e.id).nota.trim());
     if(!b.fecha||b.fecha>iso())return error('Revisá la fecha: no puede estar vacía ni ser futura.');
     if(!b.tipos.length)return error('Marcá a qué fueron: mantenimiento, control o reparación.');
@@ -499,7 +511,7 @@ const A={
     if(sin)return error('Falta marcar si funciona bien o tiene una falla: '+nomEq(sin)+'.');
     if(mudo)return error('Contá qué le pasa a '+nomEq(mudo)+'.');
     if(!us.length&&!b.trabajos.trim())return error('Marcá algún equipo o contá qué trabajo hicieron.');
-    if(!b.quien.trim())return error('Falta poner quiénes fueron.');
+    if(!b.quien.trim())return error('Falta marcar quiénes fueron.');
     const an=E.visitas.find(v=>v.id==b.edita),v={id:an?.id||uid(),lugar:l.id,fecha:b.fecha,creado:an?.creado||ahora(),quien:b.quien.trim(),recibio:b.recibio.trim(),tipos:b.tipos,trabajos:b.trabajos.trim(),
       eq:[...us.map(e=>{const q=bEq(l.id,e.id),m=q.estado=='mal';return{id:e.id,nom:nomEq(e),marca:e.marca,estado:q.estado,nota:m?q.nota.trim():'',foto:m?q.foto:'',controles:tipo(e.tipo).ctl.map(c=>({t:c,ok:q.ok.includes(c)}))}}),...(an?an.eq.filter(e=>!equipo(e.id)?.activo):[])]};
     E.visitas=E.visitas.filter(o=>o!=an);E.visitas.push(v);recien.add(l.id);
@@ -535,6 +547,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-a]');if(!b||b.disabled)return;const d=b.dataset;if(d.ir)ir(d.id?{v:d.ir,id:d.id}:{v:d.ir});else if(!puede(d.a))avisar('Ese permiso no lo tiene este usuario.');else if(Object.hasOwn(A,d.a))Promise.resolve().then(()=>A[d.a](d)).catch(()=>avisar('Algo salió mal. Probá de nuevo.'))});
 let td;const guardarLuego=()=>{clearTimeout(td);td=setTimeout(()=>{td=0;guardar()},250)};const yaMismo=()=>{if(td){clearTimeout(td);td=0;guardar()}};
 addEventListener('pagehide',yaMismo);document.addEventListener('visibilitychange',()=>document.hidden&&yaMismo());
+document.addEventListener('keydown',e=>{if(e.target.id=='bo'&&e.key=='Enter'){e.preventDefault();A.otroOk()}});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
   if(t.id=='bus'){bus=v;return listas()}if(t.id=='busD'){bus=v;$('#tb').innerHTML=tablero(mensuales());return}if(t.id=='busO'){busO=v;return listas()}
   if(t.id=='rt'){rn.t=v;return}

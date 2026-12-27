@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-74IaxCLKTEEpfRCMtZstQMstiTsI0/vW/wU/ZyGqCEE=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-noRahjTu3S1E5LM91halK4gEeLeQxJhgWQCIU3L1HQI=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -71,7 +71,7 @@ dialog{border:0;border-radius:var(--r3);padding:var(--s5);width:min(440px,calc(1
 .tab .g,.tab .gt{display:contents}.tab .g h3,.tab .s,.tab .d,#busD{display:none}.tab .ya::after{animation:tacha .45s ease-out}@keyframes tacha{from{transform:rotate(-14deg) scaleX(0)}}
 @media(min-width:960px){.cab{border-radius:var(--r3);margin:var(--s6) var(--s6) 0;padding:var(--s5) var(--s5) var(--s4);align-self:start}
 #busD{display:block;flex:0 1 280px;margin-left:auto;align-self:center;background:var(--marca-osc);border-color:#8fa8f5;color:#fff}#busD::placeholder{color:#cbd8ff;opacity:1}#busD:focus-visible{outline-color:#fff}
-.tab{display:block;margin:var(--s5) 0 var(--s3)}.tab .g{display:grid;grid-template-columns:140px minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0;border-top:1px solid #5f83ea}.tab .gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s2)}.tab .g.sin{grid-template-columns:minmax(0,1fr)}.tab .sin .gt{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tab{display:block;margin:var(--s5) 0 var(--s3)}.tab .g{display:grid;grid-template-columns:140px minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0;border-top:1px solid #5f83ea}.tab .gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s2)}.tab .g.sin{grid-template-columns:minmax(0,1fr)}.tab .sin .gt{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
 .tab .g h3{display:block;align-self:center;padding-right:var(--s2);overflow-wrap:anywhere}.tab .g.sin h3{display:none}
 .tab button{height:auto;min-height:52px;padding:6px var(--s3);text-align:left;line-height:1.25;overflow-wrap:anywhere;grid-column-start:auto}.tab .n{display:none}.tab .s,.tab .d{display:block}.tab .s{font-size:var(--t-md);font-weight:650}.tab .d{font-size:.8125rem;font-weight:500}
 .tab .ok .s{text-decoration:line-through;text-decoration-thickness:1px}.tab .ok::after{display:none}.tab .ok.ya{animation:hecha .9s ease-out}@keyframes hecha{from{background:#fff;color:#10192b}}
@@ -148,12 +148,12 @@ function vacio(){return{version:VERSION,ejemplo:false,empresa:{nombre:'',logo:''
 function deEjemplo(){
   const E=vacio(),hoy=new Date(),atras=n=>{const d=new Date(hoy);d.setDate(d.getDate()-n);return iso(d)},enMes=n=>atras(Math.min(n,hoy.getDate()-1));
   E.ejemplo=true;
-  ['El Ceibo','Los Aromos','La Esperanza','Del Sur','San Roque','El Progreso'].forEach((c,i)=>['Centro','Norte','Estación','Plaza','Terminal','Ruta'].forEach((s,j)=>{
-    const n=i*6+j+1,l='l'+n;E.lugares.push({id:l,num:n,nombre:'Cooperativa '+c,sede:s,frec:'mes',activo:true});
+  ['Centro','Norte','Sur','Estación','Terminal','Plaza','Ruta','Puerto','Parque','Mitre','San Martín','Belgrano','Rivadavia','Sarmiento','Moreno','Alberdi','Colón','Alem','Brown','Urquiza','Güemes','Pellegrini','Las Heras','Independencia','Libertad','9 de Julio','25 de Mayo','Villa Nueva','Barrio Jardín','El Molino','La Loma','Los Pinos','Los Álamos','Costanera','Hospital','Depósito'].forEach((s,j)=>{
+    const n=j+1,l='l'+n;E.lugares.push({id:l,num:n,nombre:'Cooperativa',sede:s,frec:'mes',activo:true});
     const q=(k,tipo,ubic,marca)=>E.equipos.push({id:l+k,lugar:l,tipo,num:1,ubic,marca,activo:true});
     q('a',n%6==4?'central':'aire','atención al público',['Surrey','BGH','Carrier'][n%3]);if(n%2)q('b','piso','oficina',['Midea','Surrey'][(n>>1)%2]);q('c','calef','',['Peisa','Baxi'][n%2]);
-  }));
-  E.lugares.push({id:'l37',num:37,nombre:'Planta industrial',sede:'cliente semanal',frec:'semana',activo:true});
+  });
+  E.lugares.push({id:'l37',num:37,nombre:'Cliente semanal',sede:'Planta industrial',frec:'semana',activo:true});
   for(let i=1;i<6;i++)E.equipos.push({id:'l37c'+i,lugar:'l37',tipo:'central',num:i,ubic:'',marca:'Carrier',activo:true});
   const ct=(t,n=9)=>E.tipos.find(y=>y.id==t).ctl.map((c,k)=>({t:c,ok:k<n}));
   const vis=(l,f,hora,filtro,tipos,trabajos)=>{const eq=E.equipos.filter(e=>e.lugar==l&&filtro(e)).map(e=>{const m=l=='l8'&&e.tipo=='aire';return{id:e.id,nom:E.tipos.find(t=>t.id==e.tipo).nom+(l=='l37'?' '+e.num:'')+(e.ubic?', '+e.ubic:''),marca:e.marca,estado:m?'mal':'bien',nota:m?'Pierde agua adentro':'',foto:'',controles:ct(e.tipo)}});
@@ -194,7 +194,7 @@ let sinGuardar=false;
 function cargar(){
   let c;try{c=localStorage.getItem(CLAVE)}catch{sinGuardar=true;return deEjemplo()}
   if(!c)return deEjemplo();
-  try{return sanear(JSON.parse(c))}catch{try{localStorage.setItem(CLAVE+'-ilegible-'+Date.now(),c)}catch{}return deEjemplo()}
+  try{const d=sanear(JSON.parse(c));return d.ejemplo&&d.lugares[0]?.nombre=='Cooperativa El Ceibo'&&d.visitas.every(v=>/^vl\d/.test(v.id))?deEjemplo():d}catch{try{localStorage.setItem(CLAVE+'-ilegible-'+Date.now(),c)}catch{}return deEjemplo()}
 }
 function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(E));if(sinGuardar){sinGuardar=false}return true}catch{if(!sinGuardar){sinGuardar=true}avisar('No se pudo guardar: el celular no tiene más lugar para esta app. Hacé una copia de seguridad.');return false}}
 let E=cargar();
@@ -250,8 +250,9 @@ const nomDia=f=>{const t=new Date(f+'T12:00').toLocaleDateString('es-AR',{weekda
 function tablero(ms){
   const G=new Map;for(const l of ms){const k=norm(l.nombre);G.has(k)?G.get(k).push(l):G.set(k,[l])}
   const g=[...G.values()].filter(a=>a.length>1),u=[...G.values()].filter(a=>a.length<2).flat(),q=norm(bus);
-  const b=(l,solo)=>{const h=hecha(l.id),r=rota(l.id);return`<button data-a="abrir" data-id="${l.id}" class="${h?'ok ':''}${r?'mal ':''}${recien.has(l.id)&&h?'ya ':''}${q&&!norm(l.num+' '+full(l)).includes(q)?'no':''}" title="${x(full(l))}" aria-label="${l.num}, ${x(full(l))}${h?', hecha':', falta'}${r?', con rotura':''}"><span class="n num">${l.num}</span><span class="s">${x(solo?full(l):l.sede||'Única')}</span><span class="d num">${r?'Rotura'+(h?', hecha':''):h?'Hecha el '+fe(h.fecha).slice(0,5):'Falta'}</span></button>`};
-  return g.map(a=>`<div class="g"><h3>${x(a[0].nombre)}</h3><div class="gt">${a.map(l=>b(l)).join('')}</div></div>`).join('')+(u.length?`<div class="g sin"><h3>Otros</h3><div class="gt">${u.map(l=>b(l,1)).join('')}</div></div>`:'');
+  const b=(l,solo)=>{const h=hecha(l.id),r=rota(l.id);return`<button data-a="abrir" data-id="${l.id}" class="${h?'ok ':''}${r?'mal ':''}${recien.has(l.id)&&h?'ya ':''}${q&&!norm(l.num+' '+full(l)).includes(q)?'no':''}" title="${x(full(l))}" aria-label="${l.num}, ${x(full(l))}${h?', hecha':', falta'}${r?', con rotura':''}"><span class="n num">${l.num}</span><span class="s">${l.num}. ${x(solo?full(l):l.sede||l.nombre)}</span><span class="d num">${r?'Rotura'+(h?', hecha':''):h?'Hecha el '+fe(h.fecha).slice(0,5):'Falta'}</span></button>`};
+  const una=g.length==1&&!u.length;
+  return g.map(a=>`<div class="g ${una?'sin':''}"><h3>${x(a[0].nombre)}</h3><div class="gt">${a.map(l=>b(l)).join('')}</div></div>`).join('')+(u.length?`<div class="g sin"><h3>Otros</h3><div class="gt">${u.map(l=>b(l,1)).join('')}</div></div>`:'');
 }
 const P={
 recorrida(){
@@ -262,13 +263,13 @@ recorrida(){
   `${ab.length?`<section class="solo"><h2>Roturas sin arreglar</h2>${ab.slice(0,5).map(r=>{const e=equipo(r.eq);return`<div class="it"><span><strong>${x(full(lugar(e.lugar)))}</strong>${x(nomEq(e))}<br><span class="al">${x(r.txt)}</span></span></div>`}).join('')}<button class="lk" data-ir="roturas">${ab.length>5?'Ver las '+ab.length:'Ir a roturas'}</button></section>`:''}<section class="sec" id="mov"><h2>Recorrida del mes</h2><input type="search" id="bus" aria-label="Buscar lugar" placeholder="Buscar por nombre o número" value="${x(bus)}" enterkeyhint="search"><div class="chips" style="margin:12px 0">${[['faltan','Faltan'],['hechas','Hechas'],['todas','Todas']].map(([k,t])=>`<button data-a="fil" data-k="${k}" aria-pressed="${fil==k}">${t}</button>`).join('')}</div><div id="lis"></div></section>`)},
 lugar(){
   const l=lugar(V.id),vs=visitasDe(l.id),r=abiertas().filter(r=>equipo(r.eq).lugar==l.id);
-  return volver('la recorrida',{v:'recorrida'})+`<h1>${x(l.nombre)}</h1><p class="sm">${x(l.sede)}${l.sede?'. ':''}${l.frec=='mes'?(hecha(l.id)?'Mantenimiento de este mes hecho.':'Falta el mantenimiento de este mes.'):pl(enSemana(l.id),'visita','visitas')+' esta semana.'}</p>
+  return volver('la recorrida',{v:'recorrida'})+`<h1>${x(l.sede||l.nombre)}</h1><p class="sm">${l.sede?x(l.nombre)+'. ':''}${l.frec=='mes'?(hecha(l.id)?'Mantenimiento de este mes hecho.':'Falta el mantenimiento de este mes.'):pl(enSemana(l.id),'visita','visitas')+' esta semana.'}</p>
   <div class="pila" style="margin-top:16px"><button class="b" data-ir="visita" data-id="${l.id}">${empezada(l.id)?'Seguir la visita empezada':'Nueva visita'}</button><button class="b s" data-ir="equipos" data-id="${l.id}">Equipos y marcas (${eqs(l.id).length})</button></div>
   ${r.length?`<section class="sec"><h2>Roturas sin arreglar</h2>${r.map(r=>`<div class="it"><span><strong>${x(nomEq(equipo(r.eq)))}</strong><span class="al">${x(r.txt)}</span></span></div>`).join('')}<button class="lk" data-ir="roturas">Ir a roturas</button></section>`:''}
   <section class="sec"><h2>Visitas</h2>${vs.map(v=>filaV(v,1)).join('')||'<p class="nota">Todavía no hay visitas cargadas en este lugar.</p>'}</section>`},
 visita(){
   const l=lugar(V.id),b=borr(l.id),L=eqs(l.id);
-  return volver(b.edita?'la visita':'la recorrida',b.edita?{v:'informe',id:b.edita}:{v:'recorrida'})+`<h1>${x(l.nombre)}</h1><p class="sm">${x(l.sede)}${b.edita?'. Estás corrigiendo una visita ya cargada.':''}</p>
+  return volver(b.edita?'la visita':'la recorrida',b.edita?{v:'informe',id:b.edita}:{v:'recorrida'})+`<h1>${x(l.sede||l.nombre)}</h1><p class="sm">${l.sede?x(l.nombre):''}${b.edita?'. Estás corrigiendo una visita ya cargada.':''}</p>
   <div class="campos"><label class="cp" for="bf">Fecha de la visita</label><input type="date" id="bf" data-b="fecha" max="${iso()}" value="${b.fecha}">
   <h3 class="cp">¿A qué fueron?</h3><div class="op">${VISITA.map(t=>`<button data-a="tipoV" data-k="${t}" aria-pressed="${b.tipos.includes(t)}">${t}</button>`).join('')}</div>
   <p class="sm">${todos(l.id)?'Hay que marcar cómo quedó cada equipo.':'Marcá solo los equipos que revisaron. El resto dejalo sin tocar.'}</p></div>

@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-noRahjTu3S1E5LM91halK4gEeLeQxJhgWQCIU3L1HQI=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FtPbQWFzz4iMAFPXU4a4XC3da0h7Jtkp7tNcCukrSQg=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -105,7 +105,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--enlace);font
 .dos{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6)}@media(min-width:1160px){.dos{grid-template-columns:minmax(0,1fr) 304px}.av{grid-template-columns:auto minmax(0,1fr);padding:var(--s5);align-items:center;column-gap:var(--s6)}.av dl{grid-column:1/-1}}
 @media(min-width:960px){.of select,.of .b{flex:none}}
 .dia{font-size:var(--t-md);font-weight:800;padding:var(--s5) 0 var(--s2);border-bottom:2px solid var(--texto);letter-spacing:0}
-.tr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px var(--s3);width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:var(--s3) 0;overflow-wrap:anywhere}.tr.cf{grid-template-columns:96px minmax(0,1fr)}.tr .l{font-weight:650}.tr .q,.tr .h{grid-column:2;font-size:var(--t-sm)}.tr .f{color:var(--sec)}.tr.nv{background:var(--suave)}
+.tr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px var(--s3);width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:var(--s3) 0;overflow-wrap:anywhere}.tr.cf{grid-template-columns:96px minmax(0,1fr)}.tr .l{font-weight:650}.tr .q,.tr .h{grid-column:2;font-size:var(--t-sm)}.tr .f{color:var(--sec)}.tr.nv{background:var(--suave)}.trw{display:flex;align-items:center;border-bottom:1px solid var(--linea)}.trw .tr{flex:1;border:0}.pd{flex:none;min-width:52px;min-height:44px;margin-left:var(--s2);border:0;border-radius:var(--r2);background:var(--suave);font-weight:650;font-size:var(--t-sm)}
 @media(min-width:700px){.tr{grid-template-columns:52px minmax(0,5fr) minmax(0,3fr) minmax(0,6fr);gap:var(--s4);padding:var(--s3) var(--s2)}.tr.cf{grid-template-columns:96px minmax(0,3fr) minmax(0,3fr) minmax(0,6fr)}.tr .q,.tr .h{grid-column:auto;font-size:var(--t-md)}}
 .bar{height:10px;background:var(--hund);border-radius:99px;margin-top:var(--s2);overflow:hidden}.bar i{display:block;height:100%;background:var(--marca)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.b:active{transform:none}}
@@ -161,7 +161,7 @@ function deEjemplo(){
   [1,2,3,4,5,7,8,9,11,13,14,19,20,21].forEach((n,i)=>vis('l'+n,enMes(18-i),p2(9+i%7)+':'+p2(i*7%60),()=>true,['Mantenimiento'],''));
   vis('l37',enMes(6),'10:20',e=>e.num<4,['Control'],'');vis('l37',enMes(2),'15:05',e=>e.num==2,['Reparación'],'Cambio de correa del equipo 2');
   const r=(eq,f,txt,a,sol)=>E.roturas.push({id:'r'+E.roturas.length,eq,fecha:atras(f),txt,arreglada:a==null?'':atras(a),sol:sol||'',visita:''});
-  r('l8a',9,'Pierde agua adentro');r('l17b',4,'No enfría y hace ruido');r('l29c',2,'No enciende');r('l17b',71,'No enfría',69,'Carga de gas');r('l17b',128,'No enfría',125,'Carga de gas');r('l29c',150,'Se apaga sola',148,'Cambio de termocupla');r('l8a',60,'Pierde agua',58,'Limpieza del desagüe');
+  r('l8a',Math.min(12,hoy.getDate()-1),'Pierde agua adentro');r('l17b',4,'No enfría y hace ruido');r('l29c',2,'No enciende');r('l17b',71,'No enfría',69,'Carga de gas');r('l17b',128,'No enfría',125,'Carga de gas');r('l29c',150,'Se apaga sola',148,'Cambio de termocupla');r('l8a',60,'Pierde agua',58,'Limpieza del desagüe');
   return E;
 }
 /* Todo lo que entra de afuera (copia de seguridad o memoria del navegador) pasa por acá. */
@@ -212,7 +212,7 @@ const lunes=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);retu
 const fallas=v=>v.eq.filter(e=>e.estado=='mal'),dias=f=>Math.round((new Date(iso()+'T12:00')-new Date(f+'T12:00'))/864e5);
 const historial=i=>[...E.visitas.flatMap(v=>v.eq.filter(e=>e.id==i).map(e=>({f:v.fecha,t:(v.tipos.join(' y ')||'Visita')+': '+(e.estado=='mal'?'con falla, '+e.nota:'funciona bien')}))),...E.roturas.filter(r=>r.eq==i).map(r=>({f:r.fecha,t:'Rotura: '+r.txt+(r.arreglada?'. Arreglada el '+fe(r.arreglada)+(r.sol?': '+r.sol:''):'. Sin arreglar')}))].sort((a,b)=>b.f.localeCompare(a.f));
 function resumenV(v){const c=v.eq.flatMap(e=>e.controles),k=c.filter(y=>y.ok).length,p=[];if(v.eq.length)p.push(pl(v.eq.length,'equipo','equipos')+', '+k+' de '+pl(c.length,'control','controles'));if(v.trabajos)p.push(v.trabajos.replace(/\s+/g,' '));return p.join('. ')||'Sin detalle'}
-function textoV(v){return['CONSTANCIA DE MANTENIMIENTO',full(lugar(v.lugar)),'Fecha: '+fe(v.fecha),'Técnicos: '+v.quien,'Recibió: '+(v.recibio||'sin completar'),'Visita de: '+v.tipos.join(', ').toLowerCase(),...(v.trabajos?['','Trabajos: '+v.trabajos]:[]),'',...v.eq.map(e=>'- '+e.nom+(e.marca?' ('+e.marca+')':'')+': '+(e.estado=='mal'?'CON FALLA. '+e.nota:'funciona bien'))].join('\n')}
+function textoV(v){return['INFORME DE VISITA',full(lugar(v.lugar)),'Fecha: '+fe(v.fecha),'Técnicos: '+v.quien,'Recibió: '+(v.recibio||'sin completar'),'Motivo: '+v.tipos.join(', ').toLowerCase(),'','QUÉ SE HIZO',...(v.trabajos?['- '+v.trabajos]:[]),...v.eq.map(e=>'- '+e.nom+(e.marca?' ('+e.marca+')':'')+': '+(e.estado=='mal'?'CON FALLA. '+e.nota:'funciona bien')+(e.controles.some(c=>c.ok)?'. Hecho: '+e.controles.filter(c=>c.ok).map(c=>c.t).join(', ').toLowerCase():''))].join('\n')}
 const borr=i=>E.borradores[i]??={fecha:iso(),quien:[...E.visitas].sort(orden)[0]?.quien||'',recibio:'',tipos:lugar(i).frec=='mes'&&!hecha(i)?['Mantenimiento']:[],trabajos:'',edita:'',eq:{}};
 const bEq=(i,e)=>borr(i).eq[e]??={estado:'',nota:'',foto:'',ok:[]};
 const empezada=i=>{const b=E.borradores[i];return!!b&&(!!b.edita||!!b.trabajos||Object.values(b.eq).some(q=>q.estado||q.ok.length))};
@@ -244,8 +244,8 @@ const volver=(t,o)=>`<button class="lk" data-ir="${o.v}" ${o.id?`data-id="${o.id
 const filaL=l=>{const h=hecha(l.id);return`<button class="it ${h&&l.frec=='mes'?'ya':''}" data-a="abrir" data-id="${l.id}"><i class="num">${l.num}</i><span><strong>${x(full(l))}</strong><span class="sm">${h?'Hecha el '+fe(h.fecha):pl(eqs(l.id).length,'equipo','equipos')}${empezada(l.id)?'. Visita sin terminar':''}</span>${rota(l.id)?' <span class="al">Rotura pendiente</span>':''}</span></button>`};
 const hora=v=>v.creado.slice(0,10)==v.fecha&&!v.creado.endsWith('T00:00')?v.creado.slice(11):'';
 /* suelta=true: dentro de la ficha de un lugar, donde el nombre ya se sabe. */
-const filaV=(v,suelta)=>`<button class="tr ${suelta?'cf':''} ${nuevas.has(v.id)?'nv':''}" data-ir="informe" data-id="${v.id}"><span class="f num">${suelta?fe(v.fecha):hora(v)||'—'}</span><span class="l">${x(suelta?v.tipos.join(' y ')||'Visita':full(lugar(v.lugar)))}</span><span class="h">${x(v.quien)}</span><span class="q">${fallas(v).length?`<span class="al">${pl(fallas(v).length,'falla','fallas')}: ${x(fallas(v).map(e=>e.nota).join('; '))}.</span> `:''}${x(resumenV(v))}</span></button>`;
-const nomDia=f=>{const t=new Date(f+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',','');return(f==iso()?'Hoy, ':'')+(f==iso()?t:t[0].toUpperCase()+t.slice(1))};
+const filaV=(v,suelta)=>`<div class="trw"><button class="tr ${suelta?'cf':''} ${nuevas.has(v.id)?'nv':''}" data-ir="informe" data-id="${v.id}"><span class="f num">${suelta?fe(v.fecha):hora(v)||'—'}</span><span class="l">${x(suelta?v.tipos.join(' y ')||'Visita':full(lugar(v.lugar)))}</span><span class="h">${x(v.quien)}</span><span class="q">${fallas(v).length?`<span class="al">${pl(fallas(v).length,'falla','fallas')}: ${x(fallas(v).map(e=>e.nota).join('; '))}.</span> `:''}${x(resumenV(v))}</span></button><button class="pd" data-a="pdfDe" data-id="${v.id}" aria-label="Informe en PDF de ${x(full(lugar(v.lugar)))}, ${fe(v.fecha)}">PDF</button></div>`;
+const nomDia=(f,an)=>{const t=new Date(f+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',','')+(an?' de '+f.slice(0,4):'');if(an)return t[0].toUpperCase()+t.slice(1);return(f==iso()?'Hoy, ':'')+(f==iso()?t:t[0].toUpperCase()+t.slice(1))};
 /* En la compu el tablero va por empresa, con el nombre de cada sucursal. En el celular, solo los números. */
 function tablero(ms){
   const G=new Map;for(const l of ms){const k=norm(l.nombre);G.has(k)?G.get(k).push(l):G.set(k,[l])}
@@ -285,11 +285,11 @@ visita(){
   <p class="err" id="err" role="alert"></p><div class="pila" style="margin-top:8px"><button class="b" data-a="fin">${b.edita?'Guardar cambios':'Terminar visita'}</button><button class="lk al" data-a="tirar">${b.edita?'Descartar los cambios':'Descartar lo cargado'}</button></div>`},
 informe(){
   const v=E.visitas.find(v=>v.id==V.id),l=lugar(v.lugar);
-  return volver('las visitas del lugar',{v:'lugar',id:l.id})+`<h1>Constancia de mantenimiento</h1><div class="inf" style="margin-top:16px"><div class="hoja"><h2>${x(l.nombre)}</h2><p>${x(l.sede)}</p>
-  <dl><dt>Fecha</dt><dd class="num">${fe(v.fecha)}</dd><dt>Técnicos</dt><dd>${x(v.quien)}</dd><dt>Recibió</dt><dd>${x(v.recibio||'Sin completar')}</dd><dt>Visita de</dt><dd>${x(v.tipos.join(', ').toLowerCase())}</dd></dl>
+  return volver('las visitas del lugar',{v:'lugar',id:l.id})+`<h1>Informe de visita</h1><div class="inf" style="margin-top:16px"><div class="hoja"><h2>${x(l.nombre)}</h2><p>${x(l.sede)}</p>
+  <dl><dt>Fecha</dt><dd class="num">${fe(v.fecha)}</dd><dt>Técnicos</dt><dd>${x(v.quien)}</dd><dt>Recibió</dt><dd>${x(v.recibio||'Sin completar')}</dd><dt>Motivo</dt><dd>${x(v.tipos.join(', '))}</dd></dl><h2 style="margin-top:24px">Qué se hizo</h2>
   ${v.trabajos?`<div class="eq"><h3>Reparaciones y otros trabajos</h3><p class="pre">${x(v.trabajos)}</p></div>`:''}
   ${v.eq.map(e=>{const no=e.controles.filter(c=>!c.ok),si=e.controles.filter(c=>c.ok);return`<div class="eq"><h3>${x(e.nom)}</h3>${e.marca?`<p class="sm">Marca ${x(e.marca)}</p>`:''}<p class="${e.estado=='mal'?'al':''}">${e.estado=='mal'?'Con falla: '+x(e.nota):'Funciona bien'}</p>${si.length?`<p class="sm">Hecho: ${x(si.map(c=>c.t).join(', ').toLowerCase())}</p>`:''}${no.length?`<p class="sm">Sin hacer: ${x(no.map(c=>c.t).join(', ').toLowerCase())}</p>`:''}${e.foto?`<img class="foto" alt="Foto de la falla" src="${x(e.foto)}">`:''}</div>`}).join('')}</div>
-  <div class="pila lado" style="margin-top:16px">${puedeCompartir?'<button class="b" data-a="pdfC">Compartir el PDF</button>':''}<button class="b ${puedeCompartir?'s':''}" data-a="pdf">Descargar PDF</button><a class="b s" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(textoV(v))}">Mandar el texto por WhatsApp</a>
+  <div class="pila lado" style="margin-top:16px">${puedeCompartir?'<button class="b" data-a="pdfC">Compartir informe en PDF</button>':''}<button class="b ${puedeCompartir?'s':''}" data-a="pdf">Descargar informe en PDF</button><a class="b s" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(textoV(v))}">Mandar el texto por WhatsApp</a>
   <button class="lk" data-a="corregir">Corregir esta visita o su fecha</button><button class="lk al" data-a="borrarV">Borrar esta visita</button></div></div>`},
 equipos(){
   const l=lugar(V.id),L=eqs(l.id);
@@ -308,9 +308,9 @@ oficina(){
   const M=[...new Set([mes(iso()),...E.visitas.map(v=>mes(v.fecha))])].sort().reverse();if(!M.includes(mesO))mesO=M[0];
   const ms=mensuales(),h=ms.filter(l=>hecha(l.id,mesO)).length,vm=E.visitas.filter(v=>mes(v.fecha)==mesO),falta=ms.filter(l=>!hecha(l.id,mesO)),lim=iso(new Date(Date.now()-365*864e5)),cu={};
   E.roturas.filter(r=>r.fecha>=lim).forEach(r=>cu[r.eq]=(cu[r.eq]||0)+1);const top=Object.entries(cu).filter(o=>o[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  return`<div class="of"><div><h1>Oficina</h1><p class="sm vivo">Se actualiza sola con lo que se carga en este dispositivo</p></div><select id="mo" aria-label="Mes">${M.map(m=>`<option value="${m}" ${m==mesO?'selected':''}>${nomMes(m)}</option>`).join('')}</select><button class="b s" data-a="pdfM">Informe en PDF</button><button class="b s" data-a="csv">Pasar a Excel</button></div>
+  return`<div class="of"><div><h1>Oficina</h1><p class="sm vivo">Se actualiza sola con lo que se carga en este dispositivo</p></div><select id="mo" aria-label="Mes">${M.map(m=>`<option value="${m}" ${m==mesO?'selected':''}>${nomMes(m)}</option>`).join('')}</select><button class="b s" data-a="pdfM">Informe del mes</button><button class="b s" data-a="csv">Pasar a Excel</button></div>
   <section class="av" aria-label="Avance del mes"><p class="g num">${h} <small>de ${ms.length} hechas</small></p><div class="tira" aria-hidden="true">${ms.map(l=>`<i class="${rota(l.id)&&mesO==mes(iso())?'mal':hecha(l.id,mesO)?'ok':''}" title="${x(full(l))}"></i>`).join('')}</div><dl class="num"><div><dt>por visitar</dt><dd>${falta.length}</dd></div><div><dt>visitas en total</dt><dd>${vm.length}</dd></div><div><dt>roturas abiertas hoy</dt><dd>${abiertas().length}</dd></div></dl></section>
-  <div class="dos"><section><h2>Qué hicieron</h2><div class="fila" style="margin-top:12px"><input type="search" id="busO" aria-label="Buscar visitas" placeholder="Buscar lugar, técnico o trabajo" value="${x(busO)}"><div class="chips" style="flex:none"><button data-a="soloF" aria-pressed="${soloF}">Solo con fallas</button></div></div><div id="lisO"></div></section>
+  <div class="dos"><section><h2>Qué hicieron</h2><div class="fila" style="margin-top:12px"><input type="search" id="busO" aria-label="Buscar visitas" placeholder="Buscar lugar, técnico o trabajo" value="${x(busO)}"><div class="chips" style="flex:none"><button data-a="soloF" aria-pressed="${soloF}">Solo con fallas</button></div></div><p class="sm" style="margin-top:12px">Tocá una visita para verla o PDF para bajar su informe.</p><div id="lisO"></div><button class="b s" id="det" style="margin-top:16px" data-a="pdfD"></button></section>
   <aside class="lado pila" style="align-content:start;gap:32px"><section><h2>Faltan</h2>${falta.length?`<ul style="padding-left:20px;margin-top:8px">${falta.slice(0,12).map(l=>`<li>${x(full(l))}</li>`).join('')}</ul>${falta.length>12?`<p class="sm">Y ${falta.length-12} más.</p>`:''}`:'<p>Están todas hechas.</p>'}</section>
   <section><h2>Se rompen seguido</h2>${top.length?`<p class="sm">En los últimos 12 meses.</p>${top.map(([i,n])=>{const e=equipo(i);return`<div style="padding:12px 0 0"><h3>${x(full(lugar(e.lugar)))}: ${pl(n,'vez','veces')}</h3><p class="sm">${x(nomEq(e))}${e.marca?', '+x(e.marca):''}</p></div>`}).join('')}`:'<p>Ningún equipo se rompió más de una vez.</p>'}</section></aside></div>`},
 ajustes(){
@@ -329,9 +329,10 @@ borrar(){return volver('ajustes',{v:'ajustes'})+`<h1>Limpiar datos</h1><div clas
 instalar(){const a='<section class="sec"><h2>Android</h2>'+pasos('android')+'</section>',i='<section class="sec"><h2>iPhone</h2>'+pasos('iphone')+'</section>';
   return volver('ajustes',{v:'ajustes'})+`<h1>Poner la app en el celular</h1>${instalada()?'<p class="nota" style="margin-top:16px">Ya la estás usando desde el ícono.</p>':(pedido?'<button class="b" style="margin-top:16px" data-a="instalar">Instalar</button>':'')+(CEL=='iphone'?i:CEL?a:'<p style="margin-top:8px">Abrí este mismo link desde el celular y seguí los pasos.</p>'+a+i)}`}
 };
+const filtradas=()=>{const q=norm(busO);return E.visitas.filter(v=>mes(v.fecha)==mesO&&(!soloF||fallas(v).length)&&norm([full(lugar(v.lugar)),v.quien,v.trabajos,...v.tipos,...v.eq.map(e=>e.nom+' '+e.nota)].join(' ')).includes(q)).sort(orden)};
 function listas(){
   if(V.v=='recorrida'&&$('#lis')){const q=norm(bus);$('#lis').innerHTML=mensuales().filter(l=>(fil=='todas'||(fil=='hechas')==!!hecha(l.id))&&norm(l.num+' '+full(l)).includes(q)).map(filaL).join('')||`<p class="nota">${bus?'No hay lugares que coincidan con la búsqueda.':fil=='faltan'?'No falta ninguno. Terminaron la recorrida.':'Todavía no hay ninguno.'}</p>`}
-  if(V.v=='oficina'){const q=norm(busO);const r=E.visitas.filter(v=>mes(v.fecha)==mesO&&(!soloF||fallas(v).length)&&norm([full(lugar(v.lugar)),v.quien,v.trabajos,...v.tipos,...v.eq.map(e=>e.nom+' '+e.nota)].join(' ')).includes(q)).sort(orden);let dd='';$('#lisO').innerHTML=r.slice(0,200).map(v=>(v.fecha!=dd?(dd=v.fecha,`<h3 class="dia">${nomDia(v.fecha)}</h3>`):'')+filaV(v)).join('')+(r.length>200?`<p class="sm">Se muestran las últimas 200 de ${r.length}. El informe las incluye todas.</p>`:'')||'<p class="nota" style="margin-top:12px">No hay visitas para mostrar.</p>'}
+  if(V.v=='oficina'){const r=filtradas(),b=$('#det');b.hidden=!r.length;b.textContent=busO.trim()||soloF?'Bajar '+pl(r.length,'visita filtrada','visitas filtradas')+' en un PDF':'Bajar todas las visitas en un PDF';let dd='';$('#lisO').innerHTML=r.slice(0,200).map(v=>(v.fecha!=dd?(dd=v.fecha,`<h3 class="dia">${nomDia(v.fecha)}</h3>`):'')+filaV(v)).join('')+(r.length>200?`<p class="sm">Se muestran las últimas 200 de ${r.length}. El informe las incluye todas.</p>`:'')||'<p class="nota" style="margin-top:12px">No hay visitas para mostrar.</p>'}
 }
 function pintar(arriba){
   if((['lugar','visita','equipos','lugarEd'].includes(V.v)&&!lugar(V.id))||(V.v=='informe'&&!E.visitas.some(v=>v.id==V.id)))V={v:'recorrida'};
@@ -351,33 +352,61 @@ function preguntar(t,p,si){const d=$('#dlg');$('#dt').textContent=t;$('#dp').tex
 const puedeCompartir=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[new File(['a'],'a.pdf',{type:'application/pdf'})]})}catch{return false}})();
 const nomArch=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w .-]/g,'').replace(/\s+/g,' ').trim().slice(0,100);
 function bajar(nombre,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+/* La letra del PDF solo tiene caracteres latinos: cambia comillas y guiones raros, y saca emojis. */
+const latin=s=>String(s??'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7e\xa0-\xff]/g,'');
+const ROJO=[184,54,0],GRIS=[82,93,117],TINTA=[16,25,43];
 function hojaPDF(){
   const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=20,A=170,o={d,y:20};
   o.alto=h=>{if(o.y+h>277){d.addPage();o.y=24}};
-  o.t=(s,tam=11,neg=false,col=[16,25,43])=>{const p=tam*.48;for(const l of(d.setFont('helvetica',neg?'bold':'normal'),d.setFontSize(tam),d.splitTextToSize(String(s).replace(/[^\x20-\x7e\xa0-\xff]/g,''),A))){o.alto(p);d.setFont('helvetica',neg?'bold':'normal');d.setFontSize(tam);d.setTextColor(...col);d.text(l,X,o.y);o.y+=p}};
+  o.t=(s,tam=11,neg=false,col=[16,25,43])=>{const p=tam*.48;for(const l of(d.setFont('helvetica',neg?'bold':'normal'),d.setFontSize(tam),d.splitTextToSize(latin(s),A))){o.alto(p);d.setFont('helvetica',neg?'bold':'normal');d.setFontSize(tam);d.setTextColor(...col);d.text(l,X,o.y);o.y+=p}};
   o.raya=()=>{o.alto(12);o.y+=1;d.setDrawColor(200);d.line(X,o.y,X+A,o.y);o.y+=7};
   o.img=(s,w,h)=>{const i=d.getImageProperties(s),z=Math.min(w/i.width,h/i.height);o.alto(i.height*z+6);d.addImage(s,i.fileType,X,o.y,i.width*z,i.height*z);o.y+=i.height*z+6};
+  o.h=(s,junto=30)=>{o.alto(junto);o.y+=5;o.t(s,14,true);o.y+=1};
+  /* Tabla: cada celda es una lista de [texto, color, negrita]. Si no entra, sigue en otra hoja y repite el encabezado. */
+  o.tabla=(cols,filas)=>{
+    const cab=()=>{d.setFillColor(238,242,252);d.rect(X,o.y-4.6,A,7,'F');d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(...GRIS);let x0=X;for(const[t,w]of cols){d.text(t,x0+2,o.y);x0+=w}o.y+=7.4};
+    o.alto(20);cab();
+    for(const f of filas){d.setFontSize(9.5);const c=f.map((q,i)=>q.flatMap(([t,col,neg])=>{d.setFont('helvetica',neg?'bold':'normal');return d.splitTextToSize(latin(t),cols[i][1]-4).map(l=>[l,col||TINTA,neg])})),n=Math.max(1,...c.map(q=>q.length));
+      let k=0;while(k<n){let caben=Math.floor((277-o.y)/4.4);if(caben<Math.min(n-k,3)){d.addPage();o.y=24;cab();caben=Math.floor((277-o.y)/4.4)}const m=Math.min(n-k,caben);let x0=X;c.forEach((q,i)=>{q.slice(k,k+m).forEach(([l,col,neg],j)=>{d.setFont('helvetica',neg?'bold':'normal');d.setFontSize(9.5);d.setTextColor(...col);d.text(l,x0+2,o.y+j*4.4)});x0+=cols[i][1]});o.y+=m*4.4;k+=m}
+      d.setDrawColor(216,222,235);d.line(X,o.y-1.6,X+A,o.y-1.6);o.y+=4}
+    o.y+=1};
   d.setFillColor(23,70,209);d.rect(0,0,210,8,'F');if(EMPRESA.logo)try{o.img(EMPRESA.logo,60,22)}catch{}if(EMPRESA.nombre)o.t(EMPRESA.nombre,12,true);o.y+=EMPRESA.logo||EMPRESA.nombre?5:4;
   o.fin=()=>{const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(82,93,117);d.text('Página '+i+' de '+n,190,289,{align:'right'})}return d.output('blob')};
   return o;
 }
+const arreglo=(v,e)=>E.roturas.find(r=>r.visita==v.id&&r.eq==e.id&&r.arreglada);
+const lista=a=>{const t=a.map(c=>c.t).join(', ');return t?t[0].toUpperCase()+t.slice(1).toLowerCase():''};
+function resultado(v){const n=v.eq.length,m=fallas(v).length;return!n?'Sin equipos revisados':m?(n==1?'Quedó con falla':m+' de '+n+' con falla'):pl(n,'equipo','equipos')+' bien'}
+/* Lo que se hizo en una visita. Lo usan el informe de una visita y el detalle del mes. */
+function cuerpoVisita(o,v){
+  if(v.trabajos){o.t('Reparaciones y otros trabajos',11,true);v.trabajos.split('\n').forEach(s=>o.t(s||' ',10.5));o.y+=3}
+  if(v.eq.length)o.tabla([['Equipo',50],['Trabajo realizado',74],['Cómo quedó',46]],v.eq.map(e=>{const si=e.controles.filter(c=>c.ok),no=e.controles.filter(c=>!c.ok),a=arreglo(v,e);return[[[e.nom,TINTA,1],...(e.marca?[['Marca '+e.marca,GRIS]]:[])],[...(si.length?[[lista(si)+'.']]:[]),...(no.length?[['Sin hacer: '+lista(no).toLowerCase()+'.',GRIS]]:[])],e.estado=='mal'?[['Con falla',ROJO,1],[e.nota],...(a?[['Arreglado el '+fe(a.arreglada)+(a.sol?': '+a.sol:''),GRIS]]:[])]:[['Funciona bien']]]}));
+  for(const e of v.eq)if(e.foto){o.alto(50);o.t('Foto: '+e.nom,9.5,false,GRIS);try{o.img(e.foto,76,56)}catch{o.t('No se pudo incluir la foto.',10)}}
+}
 function pdfVisita(v){
   const o=hojaPDF(),l=lugar(v.lugar),d=o.d;
-  o.t('Constancia de mantenimiento',20,true);o.y+=3;o.t(full(l),13,true);o.y+=2;o.t('Fecha: '+fe(v.fecha));o.t('Técnicos: '+v.quien);o.t('Recibió: '+(v.recibio||'sin completar'));o.t('Visita de: '+v.tipos.join(', ').toLowerCase());
-  if(v.trabajos){o.raya();o.t('Reparaciones y otros trabajos',13,true);v.trabajos.split('\n').forEach(s=>o.t(s))}
-  for(const e of v.eq){o.alto(34);o.raya();o.t(e.nom,13,true);if(e.marca)o.t('Marca: '+e.marca);o.t(e.estado=='mal'?'Con falla: '+e.nota:'Funciona bien',11,true,e.estado=='mal'?[184,54,0]:undefined);
-    for(const c of e.controles){o.alto(6);d.setDrawColor(82,93,117);d.rect(20,o.y-3,3,3);if(c.ok){d.setLineWidth(.6);d.line(20.5,o.y-1.6,21.3,o.y-.7);d.line(21.3,o.y-.7,22.7,o.y-2.6);d.setLineWidth(.2)}d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(16,25,43);d.text(d.splitTextToSize(c.t.replace(/[^\x20-\x7e\xa0-\xff]/g,''),160)[0]||'',26,o.y);o.y+=5.4}
-    if(e.foto){o.y+=2;try{o.img(e.foto,80,60)}catch{o.t('No se pudo incluir la foto.',10)}}}
-  o.alto(24);o.y+=19;d.setDrawColor(90);d.line(20,o.y,90,o.y);d.line(120,o.y,190,o.y);o.y+=5;d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(82,93,117);d.text('Firma del técnico',20,o.y);d.text('Firma y aclaración de quien recibió',120,o.y);
-  return{blob:o.fin(),nom:nomArch('Mantenimiento '+full(l)+' '+v.fecha)+'.pdf'};
+  o.t('Informe de visita',20,true);o.y+=2;o.t(full(l),14,true);o.y+=3;
+  for(const[k,t]of[['Fecha',nomDia(v.fecha,1)],['Técnicos',v.quien],['Motivo',v.tipos.join(', ')],['Recibió',v.recibio||'Sin completar']]){d.setFont('helvetica','normal');d.setFontSize(10.5);const p=d.splitTextToSize(latin(t),142);o.alto(p.length*5.4);d.setTextColor(...GRIS);d.text(k,20,o.y);d.setTextColor(...TINTA);d.text(p,48,o.y);o.y+=p.length*5.4}
+  o.h('Qué se hizo');cuerpoVisita(o,v);
+  o.alto(24);o.y+=19;d.setDrawColor(90);d.line(20,o.y,90,o.y);d.line(120,o.y,190,o.y);o.y+=5;d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(...GRIS);d.text('Firma del técnico',20,o.y);d.text('Firma y aclaración de quien recibió',120,o.y);
+  return{blob:o.fin(),nom:nomArch('Informe de visita '+full(l)+' '+v.fecha)+'.pdf'};
+}
+/* Varias visitas seguidas, con lo que se hizo en cada una. */
+function pdfDetalle(vs,m,filtro){
+  const o=hojaPDF();o.t('Detalle de visitas',20,true);o.y+=1;o.t(nomMes(m)+'. '+pl(vs.length,'visita','visitas')+(filtro?' ('+filtro+')':'')+'.',11,false,GRIS);
+  for(const v of vs){o.alto(44);o.raya();o.t(fe(v.fecha)+'  '+full(lugar(v.lugar)),13,true);o.t(v.tipos.join(', ')+'. Técnicos: '+v.quien+(v.recibio?'. Recibió: '+v.recibio:'')+'.',10,false,GRIS);o.y+=3;cuerpoVisita(o,v)}
+  return{blob:o.fin(),nom:nomArch('Detalle de visitas '+m+(filtro?' '+filtro:''))+'.pdf'};
 }
 function pdfMes(m){
-  const o=hojaPDF(),ms=mensuales(),vs=E.visitas.filter(v=>mes(v.fecha)==m).sort(orden).reverse(),f=ms.filter(l=>!hecha(l.id,m)),a=abiertas();
-  o.t('Informe de '+nomMes(m).toLowerCase(),20,true);o.y+=3;o.t('Recorrida mensual: '+(ms.length-f.length)+' de '+ms.length+' lugares');o.t('Visitas en total: '+vs.length);o.t('Roturas abiertas al '+fe(iso())+': '+a.length);
-  o.raya();o.t('Visitas',14,true);o.y+=2;for(const v of vs){o.alto(16);o.t(fe(v.fecha)+'  '+full(lugar(v.lugar)),11,true);o.t((v.tipos.join(', ')||'Visita')+'. '+v.quien+'. '+resumenV(v),10);for(const e of fallas(v))o.t('Falla en '+e.nom+': '+e.nota,10,false,[184,54,0]);o.y+=2}if(!vs.length)o.t('No hubo visitas.');
-  if(f.length){o.raya();o.t('Lugares que faltan',14,true);o.y+=2;f.forEach(l=>o.t(full(l),10))}
-  if(a.length){o.raya();o.t('Roturas sin arreglar',14,true);o.y+=2;a.forEach(r=>{const e=equipo(r.eq);o.t(fe(r.fecha)+'  '+full(lugar(e.lugar))+', '+nomEq(e)+': '+r.txt,10)})}
-  return{blob:o.fin(),nom:'Informe '+m+'.pdf'};
+  const o=hojaPDF(),d=o.d,ms=mensuales(),vs=E.visitas.filter(v=>mes(v.fecha)==m).sort(orden).reverse(),f=ms.filter(l=>!hecha(l.id,m)),a=abiertas(),cf=vs.filter(v=>fallas(v).length).length;
+  o.t('Informe de '+nomMes(m).toLowerCase(),20,true);o.t('Hecho el '+fe(iso()),10,false,GRIS);o.y+=8;
+  [[(ms.length-f.length)+' de '+ms.length,'lugares del mes hechos'],[vs.length,'visitas en total'],[cf,'visitas con fallas'],[a.length,'roturas sin arreglar']].forEach(([n,t],i)=>{const x0=20+i*43;d.setFont('helvetica','bold');d.setFontSize(19);d.setTextColor(...(i==3&&n?ROJO:TINTA));d.text(String(n),x0,o.y);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...GRIS);d.text(t,x0,o.y+5)});o.y+=12;
+  if(a.length){o.h('Para resolver');o.tabla([['Desde',24],['Lugar',52],['Equipo',48],['Problema',46]],a.map(r=>{const e=equipo(r.eq),n=dias(r.fecha);return[[[fe(r.fecha)],[n>0?'hace '+pl(n,'día','días'):'hoy',GRIS]],[[full(lugar(e.lugar)),TINTA,1]],[[nomEq(e)],...(e.marca?[['Marca '+e.marca,GRIS]]:[])],[[r.txt,ROJO]]]}))}
+  const ar=[...E.roturas.filter(r=>r.arreglada&&mes(r.arreglada)==m).map(r=>{const e=equipo(r.eq);return{f:r.arreglada,l:e.lugar,t:[[nomEq(e)+': '+r.txt+'.'],[r.sol?'Se hizo: '+r.sol+'.':'Arreglado, sin detalle.']]}}),...vs.filter(v=>v.trabajos).map(v=>({f:v.fecha,l:v.lugar,t:[[v.trabajos.replace(/\s+/g,' ')],[v.quien,GRIS]]}))].sort((p,q)=>p.f.localeCompare(q.f));
+  if(ar.length){o.h('Reparaciones y otros trabajos');o.tabla([['Fecha',24],['Lugar',52],['Qué se hizo',94]],ar.map(q=>[[[fe(q.f)]],[[full(lugar(q.l)),TINTA,1]],q.t]))}
+  o.h('Visitas');if(vs.length)o.tabla([['Fecha',24],['Lugar',52],['Motivo',28],['Técnicos',30],['Resultado',36]],vs.map(v=>[[[fe(v.fecha)]],[[full(lugar(v.lugar)),TINTA,1]],[[v.tipos.join(', ')]],[[v.quien]],[[resultado(v),fallas(v).length?ROJO:TINTA]]]));else o.t('No hubo visitas en el mes.');
+  if(f.length){o.h('Faltan visitar: '+f.length);const t=f.map(full),n=Math.ceil(t.length/3);for(let i=0;i<n;i++){o.alto(5);d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...TINTA);for(let c=0;c<3;c++)if(t[i+c*n])d.text(d.splitTextToSize(latin(t[i+c*n]),54)[0],20+c*57,o.y);o.y+=5}}
+  return{blob:o.fin(),nom:'Informe del mes '+m+'.pdf'};
 }
 function csvMes(m){
   /* Comilla simple adelante: evita que Excel ejecute un texto como fórmula. */
@@ -425,6 +454,8 @@ const A={
   async borrarV(){const v=E.visitas.find(v=>v.id==V.id),r=E.roturas.filter(r=>r.visita==v.id&&!r.arreglada).length;if(!await preguntar('¿Borrar esta visita?',full(lugar(v.lugar))+', '+fe(v.fecha)+'.'+(r?' También se borra la rotura que se anotó en ella.':'')+' No se puede deshacer.','Borrar visita'))return;E.visitas=E.visitas.filter(o=>o!=v);E.roturas=E.roturas.filter(r=>r.visita!=v.id||r.arreglada);if(E.borradores[v.lugar]?.edita==v.id)delete E.borradores[v.lugar];guardar();ir({v:'lugar',id:v.lugar},true);avisar('Visita borrada.')},
   pdf(){const p=pdfVisita(E.visitas.find(v=>v.id==V.id));bajar(p.nom,p.blob);avisar('PDF descargado.')},
   async pdfC(){const p=pdfVisita(E.visitas.find(v=>v.id==V.id));try{await navigator.share({files:[new File([p.blob],p.nom,{type:'application/pdf'})]})}catch(e){if(e.name!='AbortError'){bajar(p.nom,p.blob);avisar('No se pudo compartir. Lo descargamos para que lo adjuntes.')}}},
+  pdfDe(d){const p=pdfVisita(E.visitas.find(v=>v.id==d.id));bajar(p.nom,p.blob);avisar('Informe descargado.')},
+  pdfD(){const f=[busO.trim(),soloF?'solo con fallas':''].filter(Boolean).join(', '),p=pdfDetalle(filtradas().reverse(),mesO,f);bajar(p.nom,p.blob);avisar('Detalle descargado.')},
   pdfM(){const p=pdfMes(mesO);bajar(p.nom,p.blob);avisar('Informe descargado.')},csv(){bajar('Visitas '+mesO+'.csv',new Blob([csvMes(mesO)],{type:'text/csv;charset=utf-8'}));avisar('Archivo descargado.')},
   mas(d){altaEq(V.id,d.id);quitado=null;guardar();pintar()},menos(d){quitar(eqs(V.id).filter(e=>e.tipo==d.id).pop())},quitar(d){quitar(equipo(d.id))},reponer(){equipo(quitado).activo=true;quitado=null;guardar();pintar()},
   arreglar(d){const r=E.roturas.find(r=>r.id==d.id);r.arreglada=iso();guardar();pintar();avisar('Marcada como arreglada.')},reabrir(d){E.roturas.find(r=>r.id==d.id).arreglada='';guardar();pintar()},

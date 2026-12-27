@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FtPbQWFzz4iMAFPXU4a4XC3da0h7Jtkp7tNcCukrSQg=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ggp7DGLR9VgFg+vtgbeScn6Vwu9jZY8Bo4zLfLoYDfs=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -36,13 +36,13 @@ main:focus,main:focus-visible,#it:focus,#it:focus-visible{outline:0}
 #app{max-width:760px;margin:auto}
 main{padding:var(--s5) max(var(--s4),env(safe-area-inset-right)) var(--s5) max(var(--s4),env(safe-area-inset-left));outline:0}
 .sec{margin-top:var(--s6)}.sec>h2+*{margin-top:var(--s3)}
-nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--fondo);border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
-nav b{display:none}nav button{min-height:64px;border:0;background:none;color:var(--sec);font-size:var(--t-sm);font-weight:600;display:grid;place-content:center;justify-items:center;gap:var(--s1)}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--fondo);border-top:1px solid var(--linea);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav b,nav .pc{display:none}nav button{min-height:64px;border:0;background:none;color:var(--sec);font-size:var(--t-sm);font-weight:600;display:grid;place-content:center;justify-items:center;gap:var(--s1)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav [aria-current]{color:var(--enlace)}nav [aria-current] svg{fill:var(--suave)}
 @media(min-width:960px){body{padding:0 0 0 224px}#app{max-width:1360px;margin:0}main{padding:var(--s6)}
-nav{inset:0 auto 0 0;width:224px;background:var(--hund);border:0;grid-template-columns:minmax(0,1fr);align-content:start;padding:var(--s6) var(--s4);gap:var(--s1)}
+nav{inset:0 auto 0 0;width:224px;background:var(--hund);border:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);align-content:start;padding:var(--s6) var(--s4);gap:var(--s1)}
 nav b{display:block;font-size:var(--t-lg);line-height:1.2;font-weight:800;letter-spacing:-.02em;padding:0 var(--s3) var(--s5);overflow-wrap:anywhere}
-nav button{min-height:48px;color:var(--texto);font-size:var(--t-md);display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r2)}
+nav button,nav .pc{min-height:48px;color:var(--texto);font-size:var(--t-md);display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r2)}
 nav [aria-current]{background:var(--marca);color:#fff}nav [aria-current] svg{fill:none}}
 /* 4. Piezas */
 .sm{font-size:var(--t-sm);color:var(--sec)}.al{color:var(--alerta);font-weight:600}.num{font-variant-numeric:tabular-nums}
@@ -59,6 +59,11 @@ nav [aria-current]{background:var(--marca);color:#fff}nav [aria-current] svg{fil
 #toast{position:fixed;z-index:9;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--texto);color:var(--fondo);border-radius:var(--r2);padding:var(--s3) var(--s4);font-weight:600}#toast:empty{display:none}
 dialog{border:0;border-radius:var(--r3);padding:var(--s5);width:min(440px,calc(100vw - 32px));background:var(--fondo);color:var(--texto)}dialog::backdrop{background:rgba(8,14,28,.6)}dialog p{margin:var(--s3) 0 var(--s5)}
 @media(hover:hover) and (pointer:fine){.it:hover,.tr:hover{background:var(--hund)}.b:hover{filter:brightness(1.08)}.lk:hover{text-decoration:underline}nav button:hover{text-decoration:underline}}
+/* Usuarios */
+#vp{background:var(--alerta-f);color:var(--alerta-t);padding:var(--s2) var(--s4);display:flex;flex-wrap:wrap;gap:0 var(--s4);align-items:center;grid-column:1/-1}#vp .lk{color:inherit;text-decoration:underline}
+.us{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--linea)}.us select{min-width:132px;width:auto}.us .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 var(--s5)}.us.off h3{color:var(--sec)}
+.rl{width:100%;border-collapse:collapse;margin-top:var(--s3)}.rl th,.rl td{padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--linea);text-align:left;font-size:var(--t-sm)}.rl thead th{border-bottom:2px solid var(--texto)}.rl .no{color:var(--sec)}.rl td{font-weight:650}
+@media(min-width:960px){.us{grid-template-columns:minmax(0,1fr) auto auto}.us .ac{grid-column:auto}.cel{display:none!important}#vp{border-radius:var(--r2);margin:var(--s5) var(--s6) 0}}
 /* Ventanita para instalar */
 #ins{margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;overflow:auto;border-radius:var(--r3) var(--r3) 0 0;padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom))}#ins h2{display:flex;gap:var(--s3);align-items:center}#ins h2 svg{width:44px;height:44px;flex:none}#ins[open]{animation:sube .25s ease-out}@keyframes sube{from{transform:translateY(40px);opacity:0}}
 .pasos{list-style:none;counter-reset:p;padding:0;margin:var(--s4) 0}.pasos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--linea)}.pasos li::before{content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--suave);display:grid;place-items:center;font-weight:800}.pasos svg{width:40px;height:40px;padding:8px;border-radius:var(--r1);background:var(--hund);fill:none;stroke:var(--enlace);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -116,8 +121,9 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--enlace);font
 <button data-ir="recorrida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-5"/></svg>Recorrida</button>
 <button data-ir="roturas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Roturas</button>
 <button data-ir="oficina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Oficina</button>
+<button data-ir="usuarios" class="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 14c3 .6 4 3 4 6"/></svg>Usuarios</button>
 <button data-ir="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button></nav>
-<div id="app"><header class="cab" id="cab"></header><main id="v" tabindex="-1"></main></div>
+<div id="app"><div id="vp" hidden></div><header class="cab" id="cab"></header><main id="v" tabindex="-1"></main></div>
 <div id="toast" role="status"></div>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="pila"><button class="b" id="dsi"></button><button class="b s" id="dno">Cancelar</button></div></dialog>
 <dialog id="ins" aria-labelledby="it"><h2 id="it" tabindex="-1" autofocus><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1746d1"/><g fill="#fff"><rect x="12" y="12" width="18" height="18" rx="4"/><rect x="34" y="12" width="18" height="18" rx="4" opacity=".4"/><rect x="12" y="34" width="18" height="18" rx="4" opacity=".4"/></g><rect x="34" y="34" width="18" height="18" rx="4" fill="#ff8a4c"/></svg>Poné la app en tu celular</h2><p style="margin:12px 0 0">Así la abrís tocando un ícono, sin buscar el link.</p><div id="ic"></div><div class="pila"><button class="b" data-a="instalar" id="ib" hidden>Instalar</button><button class="b s" data-a="insLuego">Ahora no</button><button class="lk" style="justify-self:center" data-a="insNunca">No mostrar más</button></div></dialog>
@@ -131,6 +137,11 @@ const EMPRESA={nombre:'',logo:''};
 const CLAVE='recorrida-mantenimiento',VERSION=1,VISITA=['Mantenimiento','Control','Reparación'];
 const AIRE=['Limpiar filtros','Revisar el desagüe','Controlar el gas','Probar frío y calor'];
 const TIPOS0=()=>[{id:'aire',nom:'Aire acondicionado',ctl:[...AIRE]},{id:'piso',nom:'Piso techo',ctl:[...AIRE]},{id:'central',nom:'Aire central',ctl:['Limpiar filtros','Revisar el desagüe','Controlar el gas','Revisar conductos y rejillas']},{id:'calef',nom:'Calefacción central',ctl:['Controlar la presión de agua','Revisar el quemador','Buscar pérdidas','Probar el encendido']}];
+/* Qué puede hacer cada rol. Hoy solo cambia lo que se ve; cuando haya cuentas, esto mismo se controla en el servidor. */
+const ROLES={jefe:{nom:'Jefe',de:'Todo',puede:['ver','cargar','oficina','admin']},tecnico:{nom:'Técnico',de:'Carga visitas y roturas',puede:['ver','cargar']},ver:{nom:'Solo ver',de:'Mira y baja informes',puede:['ver','oficina']}};
+const PIDE={visita:'cargar',equipos:'cargar',oficina:'oficina',ajustes:'admin',usuarios:'admin',lugares:'admin',lugarEd:'admin',pegar:'admin',controles:'admin',copia:'admin',borrar:'admin',
+  fin:'cargar',tirar:'cargar',corregir:'cargar',tipoV:'cargar',est:'cargar',todoOk:'cargar',sinFoto:'cargar',mas:'cargar',menos:'cargar',quitar:'cargar',reponer:'cargar',rotura:'cargar',arreglar:'cargar',reabrir:'cargar',quienT:'cargar',
+  borrarV:'admin',lugarNuevo:'admin',lugarFuera:'admin',lugarVuelve:'admin',agregarL:'admin',ver:'admin',tipoN:'admin',bajarC:'admin',limpiar:'admin',uNuevo:'admin',uPausa:'admin',uQuita:'admin',uComo:'admin'};
 const MARCAS=['BGH','Carrier','Surrey','Samsung','LG','Midea','Daikin','Hitachi','Philco','Electra','TCL','Hisense','Noblex','Whirlpool','Peisa','Baxi','Orbis','Caldaia'];
 const $=s=>document.querySelector(s);
 const x=s=>String(s??'').replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -144,10 +155,11 @@ const pl=(n,a,b)=>n+' '+(n==1?a:b);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 
 /* ===== 2. Datos: ejemplo, validación, guardado ===== */
-function vacio(){return{version:VERSION,ejemplo:false,empresa:{nombre:'',logo:''},copia:'',tipos:TIPOS0(),lugares:[],equipos:[],visitas:[],roturas:[],borradores:{}}}
+function vacio(){return{version:VERSION,ejemplo:false,empresa:{nombre:'',logo:''},copia:'',tipos:TIPOS0(),usuarios:[],lugares:[],equipos:[],visitas:[],roturas:[],borradores:{}}}
+const usuariosEj=()=>[['Jefe','jefe'],['Marcos','tecnico'],['Dani','tecnico'],['Administración','ver']].map(([nombre,rol],i)=>({id:'u'+(i+1),nombre,rol,activo:true}));
 function deEjemplo(){
   const E=vacio(),hoy=new Date(),atras=n=>{const d=new Date(hoy);d.setDate(d.getDate()-n);return iso(d)},enMes=n=>atras(Math.min(n,hoy.getDate()-1));
-  E.ejemplo=true;
+  E.ejemplo=true;E.usuarios=usuariosEj();
   ['Centro','Norte','Sur','Estación','Terminal','Plaza','Ruta','Puerto','Parque','Mitre','San Martín','Belgrano','Rivadavia','Sarmiento','Moreno','Alberdi','Colón','Alem','Brown','Urquiza','Güemes','Pellegrini','Las Heras','Independencia','Libertad','9 de Julio','25 de Mayo','Villa Nueva','Barrio Jardín','El Molino','La Loma','Los Pinos','Los Álamos','Costanera','Hospital','Depósito'].forEach((s,j)=>{
     const n=j+1,l='l'+n;E.lugares.push({id:l,num:n,nombre:'Cooperativa',sede:s,frec:'mes',activo:true});
     const q=(k,tipo,ubic,marca)=>E.equipos.push({id:l+k,lugar:l,tipo,num:1,ubic,marca,activo:true});
@@ -181,6 +193,8 @@ function sanear(d){
   E.tipos=unicos(l(d.tipos,60,o=>{const i=id(o.id);return i&&s(o.nom,60)&&{id:i,nom:s(o.nom,60),ctl:(Array.isArray(o.ctl)?o.ctl:[]).slice(0,20).map(c=>s(c,120)).filter(Boolean)}}));
   TIPOS0().forEach(t=>{if(!E.tipos.some(y=>y.id==t.id))E.tipos.push(t)});
   E.lugares=unicos(l(d.lugares,3000,o=>{const i=id(o.id);return i&&{id:i,num:n(o.num),nombre:s(o.nombre,80)||'Sin nombre',sede:s(o.sede,80),frec:o.frec=='semana'?'semana':'mes',activo:o.activo!==false}}));
+  /* Las copias anteriores no traían usuarios. */
+  E.usuarios=Array.isArray(d.usuarios)?unicos(l(d.usuarios,500,o=>{const i=id(o.id);return i&&s(o.nombre,60)&&{id:i,nombre:s(o.nombre,60),rol:Object.hasOwn(ROLES,o.rol)?o.rol:'ver',activo:o.activo!==false}})):E.ejemplo?usuariosEj():[];
   const L=new Set(E.lugares.map(o=>o.id)),T=new Set(E.tipos.map(o=>o.id));
   E.equipos=unicos(l(d.equipos,20000,o=>{const i=id(o.id);return i&&L.has(o.lugar)&&{id:i,lugar:o.lugar,tipo:T.has(o.tipo)?o.tipo:'aire',num:n(o.num),ubic:s(o.ubic,60),marca:s(o.marca,60),activo:o.activo!==false}}));
   const Q=new Set(E.equipos.map(o=>o.id));
@@ -218,6 +232,10 @@ const bEq=(i,e)=>borr(i).eq[e]??={estado:'',nota:'',foto:'',ok:[]};
 const empezada=i=>{const b=E.borradores[i];return!!b&&(!!b.edita||!!b.trabajos||Object.values(b.eq).some(q=>q.estado||q.ok.length))};
 const todos=i=>lugar(i).frec=='mes'&&borr(i).tipos.includes('Mantenimiento');
 
+let como='';/* id del usuario que se está mirando en la vista previa; vacío = jefe */
+const verComo=()=>E.usuarios.find(u=>u.id==como),puede=a=>!PIDE[a]||ROLES[verComo()?.rol||'jefe'].puede.includes(PIDE[a]);
+const enVisita=(v,n)=>partes(v.quien).some(p=>norm(p)==norm(n));
+const partes=t=>t.split(/\s*,\s*|\s+y\s+/).map(p=>p.trim()).filter(Boolean),juntar=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):a[0]||'';
 /* ===== Instalar en el celular ===== */
 const UA=navigator.userAgent,CEL=/iPhone|iPod|iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'iphone':/Android/.test(UA)?'android':'';
 const instalada=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
@@ -257,7 +275,7 @@ function tablero(ms){
 const P={
 recorrida(){
   const s=semanales(),ab=abiertas();
-  return(E.ejemplo?`<div class="nota pila"><p><strong>Estás viendo datos de ejemplo.</strong> Cuando quieras cargar los tuyos, empezá de cero.</p><button class="lk" data-ir="borrar">Cargar mis lugares</button></div>`:'')+
+  return(E.ejemplo&&puede('borrar')?`<div class="nota pila"><p><strong>Estás viendo datos de ejemplo.</strong> Cuando quieras cargar los tuyos, empezá de cero.</p><button class="lk" data-ir="borrar">Cargar mis lugares</button></div>`:'')+
   (!E.lugares.some(l=>l.activo)?`<div class="pila"><h2>Todavía no hay lugares</h2><p>Cargá las sucursales de a una o pegá la lista completa.</p><button class="b" data-ir="pegar">Pegar una lista</button><button class="b s" data-a="lugarNuevo">Agregar un lugar</button></div>`:
   (s.length?`<section class="${E.ejemplo?'sec':''}"><h2>Visitas semanales</h2>${s.map(l=>`<div class="it"><span><strong>${x(full(l))}</strong><span class="sm">${enSemana(l.id)?pl(enSemana(l.id),'visita','visitas')+' esta semana':'Todavía no fueron esta semana'}</span>${rota(l.id)?' <span class="al">Rotura pendiente</span>':''}<span class="fila" style="margin-top:8px"><button class="b" data-ir="visita" data-id="${l.id}">${empezada(l.id)?'Seguir visita':'Nueva visita'}</button><button class="b s" data-ir="lugar" data-id="${l.id}">Ver visitas</button></span></span></div>`).join('')}</section>`:'')+
   `${ab.length?`<section class="solo"><h2>Roturas sin arreglar</h2>${ab.slice(0,5).map(r=>{const e=equipo(r.eq);return`<div class="it"><span><strong>${x(full(lugar(e.lugar)))}</strong>${x(nomEq(e))}<br><span class="al">${x(r.txt)}</span></span></div>`}).join('')}<button class="lk" data-ir="roturas">${ab.length>5?'Ver las '+ab.length:'Ir a roturas'}</button></section>`:''}<section class="sec" id="mov"><h2>Recorrida del mes</h2><input type="search" id="bus" aria-label="Buscar lugar" placeholder="Buscar por nombre o número" value="${x(bus)}" enterkeyhint="search"><div class="chips" style="margin:12px 0">${[['faltan','Faltan'],['hechas','Hechas'],['todas','Todas']].map(([k,t])=>`<button data-a="fil" data-k="${k}" aria-pressed="${fil==k}">${t}</button>`).join('')}</div><div id="lis"></div></section>`)},
@@ -281,7 +299,7 @@ visita(){
   ${h.length?`<details><summary>Historial (${h.length})</summary><ul>${h.slice(0,12).map(o=>`<li>${fe(o.f)}. ${x(o.t)}</li>`).join('')}</ul></details>`:''}</section>`}).join('')||'<p class="nota" style="margin-top:16px">Este lugar no tiene equipos cargados.</p>'}</div>
   <button class="b s" style="margin-top:8px" data-ir="equipos" data-id="${l.id}">Agregar o corregir equipos</button>
   <section class="eq campos"><label class="cp" for="btr" style="margin-top:0">Reparaciones y otros trabajos</label><textarea id="btr" data-b="trabajos" rows="3" maxlength="4000" placeholder="Ej.: cambio de correa, repuesto usado">${x(b.trabajos)}</textarea>
-  <label class="cp" for="bq">¿Quiénes fueron?</label><input type="text" id="bq" data-b="quien" maxlength="200" autocomplete="off" value="${x(b.quien)}" placeholder="Nombres de los técnicos"><label class="cp" for="br">¿Quién los recibió?</label><input type="text" id="br" data-b="recibio" maxlength="200" autocomplete="off" value="${x(b.recibio)}" placeholder="Nombre y apellido" enterkeyhint="done"></section>
+  <label class="cp" for="bq">¿Quiénes fueron?</label>${(()=>{const t=E.usuarios.filter(u=>u.activo&&u.rol=='tecnico'),q=partes(b.quien).map(norm);return t.length?`<div class="chips" style="margin-bottom:8px">${t.map(u=>`<button data-a="quienT" data-id="${u.id}" aria-pressed="${q.includes(norm(u.nombre))}">${x(u.nombre)}</button>`).join('')}</div>`:''})()}<input type="text" id="bq" data-b="quien" maxlength="200" autocomplete="off" value="${x(b.quien)}" placeholder="Nombres de los técnicos"><label class="cp" for="br">¿Quién los recibió?</label><input type="text" id="br" data-b="recibio" maxlength="200" autocomplete="off" value="${x(b.recibio)}" placeholder="Nombre y apellido" enterkeyhint="done"></section>
   <p class="err" id="err" role="alert"></p><div class="pila" style="margin-top:8px"><button class="b" data-a="fin">${b.edita?'Guardar cambios':'Terminar visita'}</button><button class="lk al" data-a="tirar">${b.edita?'Descartar los cambios':'Descartar lo cargado'}</button></div>`},
 informe(){
   const v=E.visitas.find(v=>v.id==V.id),l=lugar(v.lugar);
@@ -301,8 +319,8 @@ equipos(){
 roturas(){
   const a=abiertas(),c=E.roturas.filter(r=>r.arreglada).sort((p,q)=>q.arreglada.localeCompare(p.arreglada)),L=activos();if(!lugar(rn.l)?.activo)rn.l=L[0]?.id||'';
   const t=r=>{const e=equipo(r.eq);return`<strong>${x(full(lugar(e.lugar)))}</strong>${x(nomEq(e))}${e.marca?', marca '+x(e.marca):''}`};
-  return`<h1>Roturas</h1><div class="rot"><section class="sec"><h2>Sin arreglar: ${a.length}</h2>${a.map(r=>`<div class="it"><span>${t(r)}<br><span class="al">${x(r.txt)}</span><br><span class="sm">Avisaron el ${fe(r.fecha)}${dias(r.fecha)>0?', hace '+pl(dias(r.fecha),'día','días'):', hoy'}</span><label class="cp" for="s-${r.id}">¿Qué le hicieron?</label><input type="text" id="s-${r.id}" data-sol="${r.id}" maxlength="1000" value="${x(r.sol)}" placeholder="Ej.: cambio de capacitor"><button class="b s" style="margin-top:8px" data-a="arreglar" data-id="${r.id}">Marcar como arreglada</button></span></div>`).join('')||'<p class="nota">No hay roturas pendientes.</p>'}</section>
-  ${L.length?`<section class="sec lado"><h2>Anotar una rotura</h2><label class="cp" for="rl">Lugar</label><select id="rl">${L.map(l=>`<option value="${l.id}" ${l.id==rn.l?'selected':''}>${l.num}. ${x(full(l))}</option>`).join('')}</select><label class="cp" for="re">Equipo</label><select id="re">${eqs(rn.l).map(e=>`<option value="${e.id}" ${e.id==rn.e?'selected':''}>${x(nomEq(e))}</option>`).join('')||'<option value="">Sin equipos cargados</option>'}</select><label class="cp" for="rt">¿Qué pasó?</label><textarea id="rt" rows="2" maxlength="1000">${x(rn.t)}</textarea><p class="err" id="err" role="alert"></p><button class="b" style="margin-top:12px" data-a="rotura">Guardar rotura</button></section>`:''}</div>
+  return`<h1>Roturas</h1><div class="rot"><section class="sec"><h2>Sin arreglar: ${a.length}</h2>${a.map(r=>`<div class="it"><span>${t(r)}<br><span class="al">${x(r.txt)}</span><br><span class="sm">Avisaron el ${fe(r.fecha)}${dias(r.fecha)>0?', hace '+pl(dias(r.fecha),'día','días'):', hoy'}</span>${puede('arreglar')?`<label class="cp" for="s-${r.id}">¿Qué le hicieron?</label><input type="text" id="s-${r.id}" data-sol="${r.id}" maxlength="1000" value="${x(r.sol)}" placeholder="Ej.: cambio de capacitor">`:''}<button class="b s" style="margin-top:8px" data-a="arreglar" data-id="${r.id}">Marcar como arreglada</button></span></div>`).join('')||'<p class="nota">No hay roturas pendientes.</p>'}</section>
+  ${L.length&&puede('rotura')?`<section class="sec lado"><h2>Anotar una rotura</h2><label class="cp" for="rl">Lugar</label><select id="rl">${L.map(l=>`<option value="${l.id}" ${l.id==rn.l?'selected':''}>${l.num}. ${x(full(l))}</option>`).join('')}</select><label class="cp" for="re">Equipo</label><select id="re">${eqs(rn.l).map(e=>`<option value="${e.id}" ${e.id==rn.e?'selected':''}>${x(nomEq(e))}</option>`).join('')||'<option value="">Sin equipos cargados</option>'}</select><label class="cp" for="rt">¿Qué pasó?</label><textarea id="rt" rows="2" maxlength="1000">${x(rn.t)}</textarea><p class="err" id="err" role="alert"></p><button class="b" style="margin-top:12px" data-a="rotura">Guardar rotura</button></section>`:''}</div>
   ${c.length?`<section class="sec"><h2>Ya arregladas</h2>${c.slice(0,60).map(r=>`<div class="it"><span>${t(r)}<br>${x(r.txt)}${r.sol?'. '+x(r.sol):''}<br><span class="sm">Arreglada el ${fe(r.arreglada)}. </span><button class="lk" data-a="reabrir" data-id="${r.id}">Volver a abrir</button></span></div>`).join('')}</section>`:''}`},
 oficina(){
   const M=[...new Set([mes(iso()),...E.visitas.map(v=>mes(v.fecha))])].sort().reverse();if(!M.includes(mesO))mesO=M[0];
@@ -315,7 +333,13 @@ oficina(){
   <section><h2>Se rompen seguido</h2>${top.length?`<p class="sm">En los últimos 12 meses.</p>${top.map(([i,n])=>{const e=equipo(i);return`<div style="padding:12px 0 0"><h3>${x(full(lugar(e.lugar)))}: ${pl(n,'vez','veces')}</h3><p class="sm">${x(nomEq(e))}${e.marca?', '+x(e.marca):''}</p></div>`}).join('')}`:'<p>Ningún equipo se rompió más de una vez.</p>'}</section></aside></div>`},
 ajustes(){
   const d=E.copia?dias(E.copia):null;
-  return`<h1>Ajustes</h1><div style="margin-top:16px">${[['lugares','Lugares',pl(activos().length,'lugar cargado','lugares cargados')],['controles','Tipos de equipo y controles',pl(E.tipos.length,'tipo','tipos')],['copia','Copia de seguridad',d===null?'Nunca hiciste una':d<1?'Última: hoy':'Última: hace '+pl(d,'día','días')],['borrar','Limpiar datos','Empezar de cero o borrar visitas'],['instalar','Poner la app en el celular','Acceso directo en la pantalla de inicio']].map(([k,t,s])=>`<button class="it" data-ir="${k}"><span><strong>${t}</strong><span class="sm">${x(s)}</span></span></button>`).join('')}</div>`},
+  return`<h1>Ajustes</h1><div style="margin-top:16px">${[['usuarios','Usuarios',pl(E.usuarios.filter(u=>u.activo).length,'persona','personas'),'cel'],['lugares','Lugares',pl(activos().length,'lugar cargado','lugares cargados')],['controles','Tipos de equipo y controles',pl(E.tipos.length,'tipo','tipos')],['copia','Copia de seguridad',d===null?'Nunca hiciste una':d<1?'Última: hoy':'Última: hace '+pl(d,'día','días')],['borrar','Limpiar datos','Empezar de cero o borrar visitas'],...(CEL?[['instalar','Poner la app en el celular','Acceso directo en la pantalla de inicio']]:[])].map(([k,t,s,c])=>`<button class="it ${c||''}" data-ir="${k}"><span><strong>${t}</strong><span class="sm">${x(s)}</span></span></button>`).join('')}</div>`},
+usuarios(){
+  const m=mes(iso()),si=(r,p)=>ROLES[r].puede.includes(p)?'<td>Sí</td>':'<td class="no">No</td>',f=(t,p)=>`<tr><th scope="row" style="font-weight:400">${t}</th>${si('jefe',p)}${si('tecnico',p)}${si('ver',p)}</tr>`;
+  return`<div class="cel">${volver('ajustes',{v:'ajustes'})}</div><h1>Usuarios</h1><p class="nota" style="margin-top:16px;max-width:720px"><strong>Vista previa.</strong> Podés armar el equipo y probar qué ve cada uno. Todavía no hay cuentas, así que no impide entrar a nadie.</p>
+  <div class="rot"><section class="sec"><h2>Equipo</h2>${E.usuarios.map(u=>{const n=E.visitas.filter(v=>mes(v.fecha)==m&&enVisita(v,u.nombre)).length;return`<div class="us ${u.activo?'':'off'}"><div><h3>${x(u.nombre)}</h3><p class="sm">${!u.activo?'Pausado, no podría entrar':u.rol=='tecnico'||n?pl(n,'visita','visitas')+' este mes':ROLES[u.rol].de}</p></div><select data-ur="${u.id}" aria-label="Permiso de ${x(u.nombre)}">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${k==u.rol?'selected':''}>${r.nom}</option>`).join('')}</select><div class="ac">${u.activo&&u.rol!='jefe'?`<button class="lk" data-a="uComo" data-id="${u.id}">Ver como</button>`:''}<button class="lk" data-a="uPausa" data-id="${u.id}">${u.activo?'Pausar':'Activar'}</button><button class="lk al" data-a="uQuita" data-id="${u.id}">Quitar</button></div></div>`}).join('')||'<p class="nota">Todavía no agregaste a nadie.</p>'}</section>
+  <section class="sec lado"><h2>Agregar persona</h2><label class="cp" for="un">Nombre</label><input type="text" id="un" maxlength="60" autocomplete="off"><label class="cp" for="uo">Permiso</label><select id="uo">${Object.entries(ROLES).reverse().map(([k,r])=>`<option value="${k}" ${k=='tecnico'?'selected':''}>${r.nom}: ${r.de.toLowerCase()}</option>`).join('')}</select><p class="err" id="err" role="alert"></p><button class="b" style="margin-top:16px" data-a="uNuevo">Agregar</button></section></div>
+  <section class="sec" style="max-width:720px"><h2>Qué puede hacer cada uno</h2><table class="rl"><thead><tr><th scope="col"><span class="sm">Permiso</span></th><th scope="col">Jefe</th><th scope="col">Técnico</th><th scope="col">Solo ver</th></tr></thead><tbody>${f('Ver la recorrida y las roturas','ver')}${f('Cargar visitas, roturas y equipos','cargar')}${f('Ver Oficina y el informe del mes','oficina')}${f('Borrar, editar lugares y manejar usuarios','admin')}</tbody></table></section>`},
 lugares(){return volver('ajustes',{v:'ajustes'})+`<h1>Lugares</h1><div class="fila" style="margin:16px 0"><button class="b" data-a="lugarNuevo">Agregar uno</button><button class="b s" data-ir="pegar">Pegar una lista</button></div><div class="col2">${activos().map(l=>`<button class="it" data-ir="lugarEd" data-id="${l.id}"><i class="num">${l.num}</i><span><strong>${x(full(l))}</strong><span class="sm">${l.frec=='mes'?'Una vez por mes':'Todas las semanas'}, ${pl(eqs(l.id).length,'equipo','equipos')}</span></span></button>`).join('')||'<p class="nota">Todavía no cargaste lugares.</p>'}</div>
   ${E.lugares.some(l=>!l.activo)?`<section class="sec"><h2>Quitados</h2>${E.lugares.filter(l=>!l.activo).map(l=>`<div class="it"><span><strong>${x(full(l))}</strong><button class="lk" data-a="lugarVuelve" data-id="${l.id}">Volver a agregar</button></span></div>`).join('')}</section>`:''}`},
 lugarEd(){const l=lugar(V.id);return volver('lugares',{v:'lugares'})+`<h1>Editar lugar</h1><label class="cp" for="ln">Nombre</label><input type="text" id="ln" data-l="nombre" maxlength="80" value="${x(l.nombre)}" placeholder="Ej.: Cooperativa El Ceibo"><label class="cp" for="ls">Sucursal o localidad</label><input type="text" id="ls" data-l="sede" maxlength="80" value="${x(l.sede)}"><label class="cp" for="lf">¿Cada cuánto van?</label><select id="lf"><option value="mes" ${l.frec=='mes'?'selected':''}>Una vez por mes</option><option value="semana" ${l.frec=='semana'?'selected':''}>Todas las semanas</option></select>
@@ -325,7 +349,7 @@ pegar(){return volver('lugares',{v:'lugares'})+`<h1>Pegar una lista</h1><p style
   ${previa?.filas?`<section class="sec"><h2>Se van a agregar ${previa.filas.length}</h2>${previa.rep?`<p class="nota">${pl(previa.rep,'renglón repetido o ya cargado queda','renglones repetidos o ya cargados quedan')} afuera.</p>`:''}${previa.filas.slice(0,60).map(f=>`<div class="it"><span><strong>${x(f[0])}</strong><span class="sm">${x(f[1]||'Sin sucursal')}</span></span></div>`).join('')}${previa.filas.length?`<button class="b" style="margin-top:16px" data-a="agregarL">Agregar ${pl(previa.filas.length,'lugar','lugares')}</button>`:''}</section>`:''}`},
 controles(){return volver('ajustes',{v:'ajustes'})+`<h1>Tipos y controles</h1><p style="margin-top:8px">Escribí un control por renglón. Los cambios valen para las próximas visitas; las ya cargadas no se modifican.</p><div class="eqs">${E.tipos.map(t=>`<section class="eq"><label class="cp" for="tn-${t.id}" style="margin-top:0">Tipo de equipo</label><input type="text" id="tn-${t.id}" data-tn="${t.id}" maxlength="60" value="${x(t.nom)}"><label class="cp" for="tc-${t.id}">Controles</label><textarea id="tc-${t.id}" data-tc="${t.id}" rows="${Math.max(3,t.ctl.length+1)}">${x(t.ctl.join('\n'))}</textarea></section>`).join('')}</div><section class="eq campos"><label class="cp" for="tnu" style="margin-top:0">Agregar un tipo</label><input type="text" id="tnu" maxlength="60" placeholder="Ej.: cortina de aire"><p class="err" id="err" role="alert"></p><button class="b s" style="margin-top:8px" data-a="tipoN">Agregar tipo</button></section>`},
 copia(){const kb=Math.round(JSON.stringify(E).length/1024),pc=Math.min(100,Math.round(kb/50));return volver('ajustes',{v:'ajustes'})+`<h1>Copia de seguridad</h1><p style="margin-top:8px">Por ahora los datos están solo en este dispositivo. Si se pierde, se rompe o se borran los datos del navegador, la copia es lo único que los recupera.</p><div class="pila sec"><button class="b" data-a="bajarC">Descargar copia</button><p class="sm">Guardala en un lugar privado: tiene los nombres y las fotos.</p></div><section class="sec"><h2>Recuperar una copia</h2><p>Reemplaza todo lo que hay cargado acá.</p><label class="cp" for="cf">Archivo de la copia</label><input type="file" id="cf" accept=".json,application/json"><p class="err" id="err" role="alert"></p></section><section class="sec"><h2>Espacio usado</h2><p>${pc}% del lugar que da el navegador${pc>70?'. <span class="al">Queda poco: hacé una copia.</span>':'.'}</p><div class="bar"><i style="width:${pc}%"></i></div></section>`},
-borrar(){return volver('ajustes',{v:'ajustes'})+`<h1>Limpiar datos</h1><div class="pila sec"><h2>Empezar de cero</h2><p>Borra lugares, equipos, visitas y roturas. Quedan los tipos de equipo y los controles.</p><button class="b p" data-a="limpiar" data-k="todo">Borrar todo y cargar mis lugares</button></div><div class="pila sec"><h2>Solo visitas y roturas</h2><p>Quedan los lugares y sus equipos.</p><button class="b p" data-a="limpiar" data-k="visitas">Borrar visitas y roturas</button></div><div class="pila sec"><h2>Datos de ejemplo</h2><p>Reemplaza todo por los datos inventados, para mostrar la app.</p><button class="b p" data-a="limpiar" data-k="ejemplo">Volver al ejemplo</button></div>`},
+borrar(){return volver('ajustes',{v:'ajustes'})+`<h1>Limpiar datos</h1><div class="pila sec"><h2>Empezar de cero</h2><p>Borra lugares, equipos, visitas y roturas. Quedan los tipos de equipo, los controles y los usuarios que hayas cargado.</p><button class="b p" data-a="limpiar" data-k="todo">Borrar todo y cargar mis lugares</button></div><div class="pila sec"><h2>Solo visitas y roturas</h2><p>Quedan los lugares y sus equipos.</p><button class="b p" data-a="limpiar" data-k="visitas">Borrar visitas y roturas</button></div><div class="pila sec"><h2>Datos de ejemplo</h2><p>Reemplaza todo por los datos inventados, para mostrar la app.</p><button class="b p" data-a="limpiar" data-k="ejemplo">Volver al ejemplo</button></div>`},
 instalar(){const a='<section class="sec"><h2>Android</h2>'+pasos('android')+'</section>',i='<section class="sec"><h2>iPhone</h2>'+pasos('iphone')+'</section>';
   return volver('ajustes',{v:'ajustes'})+`<h1>Poner la app en el celular</h1>${instalada()?'<p class="nota" style="margin-top:16px">Ya la estás usando desde el ícono.</p>':(pedido?'<button class="b" style="margin-top:16px" data-a="instalar">Instalar</button>':'')+(CEL=='iphone'?i:CEL?a:'<p style="margin-top:8px">Abrí este mismo link desde el celular y seguí los pasos.</p>'+a+i)}`}
 };
@@ -336,14 +360,18 @@ function listas(){
 }
 function pintar(arriba){
   if((['lugar','visita','equipos','lugarEd'].includes(V.v)&&!lugar(V.id))||(V.v=='informe'&&!E.visitas.some(v=>v.id==V.id)))V={v:'recorrida'};
+  if(como&&!verComo()?.activo)como='';if(!puede(V.v))V={v:'recorrida'};
   const ms=mensuales(),c=$('#cab');c.hidden=V.v!='recorrida'||!ms.length;
   if(!c.hidden){c.innerHTML=`<div class="top"><div><h1>Recorrida</h1><p>${nomMes(mes(iso()))}</p></div><input type="search" id="busD" aria-label="Buscar en el tablero" placeholder="Buscar sucursal" value="${x(bus)}"><b class="num">${ms.filter(l=>hecha(l.id)).length} <small>de ${ms.length}</small></b></div><div class="tab" id="tb">${tablero(ms)}</div><p>Tachado: ya fueron. Naranja: rotura sin arreglar.</p>`;recien.clear()}
-  $('#v').innerHTML=P[V.v]();listas();$('#emp').textContent=EMPRESA.nombre||'Recorrida';document.body.dataset.v=V.v;
-  const s={recorrida:'recorrida',lugar:'recorrida',visita:'recorrida',informe:'recorrida',equipos:'recorrida',roturas:'roturas',oficina:'oficina'}[V.v]||'ajustes';
+  $('#v').innerHTML=P[V.v]();listas();permisos();$('#emp').textContent=EMPRESA.nombre||'Recorrida';document.body.dataset.v=V.v;
+  const s={recorrida:'recorrida',lugar:'recorrida',visita:'recorrida',informe:'recorrida',equipos:'recorrida',roturas:'roturas',oficina:'oficina',usuarios:matchMedia('(min-width:960px)').matches?'usuarios':'ajustes'}[V.v]||'ajustes';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.ir==s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(arriba){scrollTo(0,0);$('#v').focus({preventScroll:true})}
 }
-function ir(v,reemplaza){V=v;quitado=null;if(v.v!='pegar')previa=null;history[reemplaza?'replaceState':'pushState'](v,'');pintar(true)}
+/* Saca de la pantalla lo que el rol no puede usar. */
+function permisos(){const u=verComo(),b=$('#vp');b.hidden=!u;if(u)b.innerHTML=`<span>Estás viendo la app como <strong>${x(u.nombre)}</strong> (${ROLES[u.rol].nom.toLowerCase()}).</span><button class="lk" data-a="uSalir">Volver a jefe</button>`;
+  document.querySelectorAll('nav [data-ir],#v [data-ir],#v [data-a]').forEach(e=>{if(e.closest('nav'))e.hidden=!puede(e.dataset.ir);else if(!puede(e.dataset.ir||e.dataset.a))e.remove()})}
+function ir(v,reemplaza){if(!puede(v.v))return avisar('Ese permiso no lo tiene este usuario.');V=v;quitado=null;if(v.v!='pegar')previa=null;history[reemplaza?'replaceState':'pushState'](v,'');pintar(true)}
 let tt;function avisar(t){$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',5000)}
 const error=(t,i)=>{const e=$('#err');if(e){e.textContent=t;(i&&$(i)||e).scrollIntoView({block:'center'})}else avisar(t)};
 function preguntar(t,p,si){const d=$('#dlg');$('#dt').textContent=t;$('#dp').textContent=p;$('#dsi').textContent=si;d.showModal();return new Promise(ok=>{const f=r=>{ok(r);if(d.open)d.close()};$('#dsi').onclick=()=>f(true);$('#dno').onclick=()=>f(false);d.oncancel=()=>ok(false)})}
@@ -408,13 +436,38 @@ function pdfMes(m){
   if(f.length){o.h('Faltan visitar: '+f.length);const t=f.map(full),n=Math.ceil(t.length/3);for(let i=0;i<n;i++){o.alto(5);d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...TINTA);for(let c=0;c<3;c++)if(t[i+c*n])d.text(d.splitTextToSize(latin(t[i+c*n]),54)[0],20+c*57,o.y);o.y+=5}}
   return{blob:o.fin(),nom:'Informe del mes '+m+'.pdf'};
 }
-function csvMes(m){
-  /* Comilla simple adelante: evita que Excel ejecute un texto como fórmula. */
-  const c=s=>{s=String(s??'').replace(/\r?\n/g,' ');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
-  const F=[['Fecha','Lugar','Sucursal','Visita de','Técnicos','Recibió','Equipo','Marca','Estado','Falla','Controles hechos','Controles sin hacer','Otros trabajos']];
-  for(const v of E.visitas.filter(v=>mes(v.fecha)==m).sort(orden).reverse()){const l=lugar(v.lugar),b=[fe(v.fecha),l.nombre,l.sede,v.tipos.join(', '),v.quien,v.recibio];
-    if(!v.eq.length)F.push([...b,'','','','','','',v.trabajos]);v.eq.forEach((e,i)=>F.push([...b,e.nom,e.marca,e.estado=='mal'?'Con falla':'Bien',e.nota,e.controles.filter(q=>q.ok).map(q=>q.t).join(', '),e.controles.filter(q=>!q.ok).map(q=>q.t).join(', '),i?'':v.trabajos]))}
-  return'\ufeff'+F.map(f=>f.map(c).join(';')).join('\r\n');
+/* Arma un .xlsx sin librerías: son archivos XML adentro de un zip sin comprimir. */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n>>>0});
+function zip(fs){
+  const te=new TextEncoder,loc=[],cen=[];let pos=0;
+  for(const[n,t]of fs){const nb=te.encode(n),b=te.encode(t);let c=~0;for(const y of b)c=c>>>8^CRC[(c^y)&255];c=~c>>>0;
+    const h=(firma,extra)=>{const v=new DataView(new ArrayBuffer(extra?46:30));let p=0;const w2=q=>{v.setUint16(p,q,true);p+=2},w4=q=>{v.setUint32(p,q,true);p+=4};w4(firma);if(extra)w2(20);w2(20);w2(0x800);w2(0);w2(0);w2(33);w4(c);w4(b.length);w4(b.length);w2(nb.length);w2(0);if(extra){w2(0);w2(0);w2(0);w4(0);w4(pos)}return new Uint8Array(v.buffer)};
+    loc.push(h(0x04034b50),nb,b);cen.push(h(0x02014b50,1),nb);pos+=30+nb.length+b.length}
+  const tc=cen.reduce((q,b)=>q+b.length,0),f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,fs.length,true);f.setUint16(10,fs.length,true);f.setUint32(12,tc,true);f.setUint32(16,pos,true);
+  return new Blob([...loc,...cen,f.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const col=i=>i<26?String.fromCharCode(65+i):col(Math.floor(i/26)-1)+col(i%26);
+/* hojas: [nombre, [[título, ancho]...], filas]. Celda: texto, número, {f:fecha ISO} o {r:texto en rojo}. */
+function xlsx(hojas){
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/',ns='xmlns="'+M+'spreadsheetml/2006/main"',q=t=>x(String(t).replace(/[^\t\n\x20-\ud7ff\ud800-\udfff\ue000-\ufffd]/g,'').slice(0,32000));
+  const cel=(v,p,e)=>v==null||v===''?`<c r="${p}" s="${e||1}"/>`:typeof v=='number'?`<c r="${p}" s="${e||1}"><v>${v}</v></c>`:v.f?`<c r="${p}" s="2"><v>${Math.round((Date.UTC(...v.f.split('-').map((n,i)=>i==1?n-1:+n))-Date.UTC(1899,11,30))/864e5)}</v></c>`:`<c r="${p}" s="${v.r?3:e||1}" t="inlineStr"><is><t xml:space="preserve">${q(v.r||v)}</t></is></c>`;
+  const hoja=([,C,F],k)=>X+`<worksheet ${ns}><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" ${k?'':'tabSelected="1" '}workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${C.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1" ht="22" customHeight="1">${C.map((c,i)=>cel(c[0],col(i)+1,4)).join('')}</row>${F.map((f,j)=>`<row r="${j+2}">${f.map((v,i)=>cel(v,col(i)+(j+2))).join('')}</row>`).join('')}</sheetData>${F.length?`<autoFilter ref="A1:${col(C.length-1)}${F.length+1}"/>`:''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`;
+  const al='applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>',bd='borderId="1" applyBorder="1"';
+  return zip([['[Content_Types].xml',X+`<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${hojas.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',X+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${M}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',X+`<workbook ${ns} xmlns:r="${M}officeDocument/2006/relationships"><sheets>${hojas.map((h,i)=>`<sheet name="${q(h[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',X+`<Relationships xmlns="${M}package/2006/relationships">${hojas.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${M}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${hojas.length+1}" Type="${M}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',X+`<styleSheet ${ns}><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFB83600"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1746D1"/></patternFill></fill></fills><borders count="2"><border/><border><left/><right/><top/><bottom style="thin"><color rgb="FFD8DEEB"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf xfId="0"/><xf xfId="0" ${bd} ${al}<xf xfId="0" numFmtId="164" applyNumberFormat="1" ${bd} applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf xfId="0" fontId="2" applyFont="1" ${bd} ${al}<xf xfId="0" fontId="1" applyFont="1" fillId="2" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...hojas.map((h,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',hoja(h,i)])]);
+}
+function excelMes(m){
+  const ms=mensuales(),vs=E.visitas.filter(v=>mes(v.fecha)==m).sort(orden).reverse(),f=ms.filter(l=>!hecha(l.id,m)),L=v=>lugar(v.lugar);
+  const ro=E.roturas.filter(r=>!r.arreglada||mes(r.fecha)==m||mes(r.arreglada)==m).sort((a,b)=>(a.arreglada?1:0)-(b.arreglada?1:0)||a.fecha.localeCompare(b.fecha));
+  return xlsx([
+    ['Visitas',[['Fecha',12],['Hora',8],['Lugar',26],['Sucursal',22],['Motivo',18],['Técnicos',22],['Recibió',22],['Equipos',10],['Con falla',11],['Resultado',20],['Otros trabajos',50]],vs.map(v=>{const n=fallas(v).length;return[{f:v.fecha},hora(v),L(v).nombre,L(v).sede,v.tipos.join(', '),v.quien,v.recibio,v.eq.length,n,n?{r:resultado(v)}:resultado(v),v.trabajos]})],
+    ['Qué se hizo',[['Fecha',12],['Lugar',26],['Sucursal',22],['Equipo',34],['Marca',14],['Cómo quedó',16],['Falla',34],['Trabajo realizado',52],['Sin hacer',34],['Técnicos',22]],vs.flatMap(v=>v.eq.map(e=>[{f:v.fecha},L(v).nombre,L(v).sede,e.nom,e.marca,e.estado=='mal'?{r:'Con falla'}:'Funciona bien',e.nota,lista(e.controles.filter(c=>c.ok)),lista(e.controles.filter(c=>!c.ok)),v.quien]))],
+    ['Roturas',[['Avisada',12],['Lugar',26],['Sucursal',22],['Equipo',34],['Marca',14],['Problema',34],['Estado',14],['Arreglada',12],['Días',8],['Qué se le hizo',40]],ro.map(r=>{const e=equipo(r.eq),l=lugar(e.lugar);return[{f:r.fecha},l.nombre,l.sede,nomEq(e),e.marca,r.txt,r.arreglada?'Arreglada':{r:'Sin arreglar'},r.arreglada?{f:r.arreglada}:'',dias(r.fecha)-(r.arreglada?dias(r.arreglada):0),r.sol]})],
+    ['Faltan visitar',[['N.º',8],['Lugar',30],['Sucursal',30]],f.map(l=>[l.num,l.nombre,l.sede])]]);
 }
 async function achicar(f,max,tipoImg){if(!/^image\//.test(f.type)||f.size>25e6)throw 0;const i=await createImageBitmap(f),z=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,i.width*z);c.height=Math.max(1,i.height*z);c.getContext('2d').drawImage(i,0,0,c.width,c.height);i.close?.();return c.toDataURL(tipoImg,.6)}
 
@@ -423,11 +476,17 @@ const prox=(l,t)=>1+Math.max(0,...E.equipos.filter(e=>e.lugar==l&&e.tipo==t).map
 const altaEq=(l,t)=>E.equipos.push({id:uid(),lugar:l,tipo:t,num:prox(l,t),ubic:'',marca:'',activo:true});
 const altaL=(nombre,sede)=>{const l={id:uid(),num:1+Math.max(0,...activos().map(l=>l.num)),nombre,sede,frec:'mes',activo:true};E.lugares.push(l);return l};
 function quitar(e){e.activo=false;quitado=e.id;guardar();pintar(true)}
+const ultimoJefe=u=>u.rol=='jefe'&&u.activo&&E.usuarios.filter(o=>o.rol=='jefe'&&o.activo).length==1;
 const A={
   async instalar(){const p=pedido;if(!p)return;pedido=null;$('#ins').close();p.prompt();const r=await p.userChoice;recordar(r.outcome=='accepted'?'nunca':iso());if(V.v=='instalar')pintar()},
+  quienT(d){const b=borr(V.id),n=E.usuarios.find(u=>u.id==d.id).nombre,a=partes(b.quien),k=a.findIndex(p=>norm(p)==norm(n));k<0?a.push(n):a.splice(k,1);b.quien=juntar(a);guardar();pintar()},
+  uNuevo(){const n=$('#un').value.trim();if(!n)return error('Escribí el nombre.');if(E.usuarios.some(u=>norm(u.nombre)==norm(n)))return error('Ya hay alguien con ese nombre. Sumale el apellido.');E.usuarios.push({id:uid(),nombre:n,rol:$('#uo').value,activo:true});guardar();pintar();avisar('Se agregó a '+n+'.')},
+  uPausa(d){const u=E.usuarios.find(u=>u.id==d.id);if(u.activo&&ultimoJefe(u))return avisar('Tiene que quedar al menos un jefe activo.');u.activo=!u.activo;guardar();pintar()},
+  async uQuita(d){const u=E.usuarios.find(u=>u.id==d.id);if(ultimoJefe(u))return avisar('Tiene que quedar al menos un jefe activo.');if(!await preguntar('¿Quitar a '+u.nombre+'?','Las visitas que hizo quedan con su nombre. Si es por un tiempo, conviene pausarlo.','Quitar'))return;E.usuarios=E.usuarios.filter(o=>o!=u);guardar();pintar()},
+  uComo(d){como=d.id;ir({v:ROLES[verComo().rol].puede.includes('oficina')?'oficina':'recorrida'})},uSalir(){como='';ir({v:'usuarios'})},
   insLuego(){recordar(iso());$('#ins').close()},insNunca(){recordar('nunca');$('#ins').close();avisar('Los pasos quedan en Ajustes.')},
   fil(d){fil=d.k;pintar()},soloF(){soloF=!soloF;pintar()},
-  abrir(d){ir({v:hecha(d.id)?'lugar':'visita',id:d.id})},
+  abrir(d){ir({v:hecha(d.id)||!puede('visita')?'lugar':'visita',id:d.id})},
   tipoV(d){const b=borr(V.id);b.tipos=VISITA.filter(t=>(t==d.k)!=b.tipos.includes(t));guardar();pintar()},
   est(d){const q=bEq(V.id,d.id);q.estado=q.estado==d.k?'':d.k;guardar();pintar()},
   todoOk(d){bEq(V.id,d.id).ok=[...tipo(equipo(d.id).tipo).ctl];guardar();pintar()},
@@ -456,7 +515,7 @@ const A={
   async pdfC(){const p=pdfVisita(E.visitas.find(v=>v.id==V.id));try{await navigator.share({files:[new File([p.blob],p.nom,{type:'application/pdf'})]})}catch(e){if(e.name!='AbortError'){bajar(p.nom,p.blob);avisar('No se pudo compartir. Lo descargamos para que lo adjuntes.')}}},
   pdfDe(d){const p=pdfVisita(E.visitas.find(v=>v.id==d.id));bajar(p.nom,p.blob);avisar('Informe descargado.')},
   pdfD(){const f=[busO.trim(),soloF?'solo con fallas':''].filter(Boolean).join(', '),p=pdfDetalle(filtradas().reverse(),mesO,f);bajar(p.nom,p.blob);avisar('Detalle descargado.')},
-  pdfM(){const p=pdfMes(mesO);bajar(p.nom,p.blob);avisar('Informe descargado.')},csv(){bajar('Visitas '+mesO+'.csv',new Blob([csvMes(mesO)],{type:'text/csv;charset=utf-8'}));avisar('Archivo descargado.')},
+  pdfM(){const p=pdfMes(mesO);bajar(p.nom,p.blob);avisar('Informe descargado.')},csv(){bajar('Recorrida '+mesO+'.xlsx',excelMes(mesO));avisar('Excel descargado.')},
   mas(d){altaEq(V.id,d.id);quitado=null;guardar();pintar()},menos(d){quitar(eqs(V.id).filter(e=>e.tipo==d.id).pop())},quitar(d){quitar(equipo(d.id))},reponer(){equipo(quitado).activo=true;quitado=null;guardar();pintar()},
   arreglar(d){const r=E.roturas.find(r=>r.id==d.id);r.arreglada=iso();guardar();pintar();avisar('Marcada como arreglada.')},reabrir(d){E.roturas.find(r=>r.id==d.id).arreglada='';guardar();pintar()},
   rotura(){const e=$('#re').value,t=rn.t.trim();if(!e)return error('Ese lugar no tiene equipos cargados.');if(!t)return error('Contá qué pasó antes de guardar.');E.roturas.push({id:uid(),eq:e,fecha:iso(),txt:t,arreglada:'',sol:'',visita:''});rn.t='';guardar();pintar(true);avisar('Rotura guardada.')},
@@ -470,10 +529,10 @@ const A={
   bajarC(){E.copia=iso();guardar();bajar('recorrida-'+iso()+'.json',new Blob([JSON.stringify(E)],{type:'application/json'}));pintar();avisar('Copia descargada.')},
   async limpiar(d){const v=pl(E.visitas.length,'visita','visitas')+' y '+pl(E.roturas.length,'rotura','roturas'),l=pl(activos().length,'lugar','lugares');
     if(!await preguntar(d.k=='visitas'?'¿Borrar visitas y roturas?':'¿Borrar todo?','Se borran '+(d.k=='visitas'?'':l+', ')+v+'. No se puede deshacer. Si te sirven, descargá antes una copia de seguridad.','Sí, borrar'))return;
-    if(d.k=='visitas'){E.visitas=[];E.roturas=[];E.borradores={}}else if(d.k=='ejemplo'){const e=E.empresa;E=deEjemplo();E.empresa=e}else{const n=vacio();n.tipos=E.tipos;n.empresa=E.empresa;n.copia=E.copia;E=n}
+    if(d.k=='visitas'){E.visitas=[];E.roturas=[];E.borradores={}}else if(d.k=='ejemplo'){const e=E.empresa;E=deEjemplo();E.empresa=e}else{const n=vacio();n.tipos=E.tipos;if(!E.ejemplo)n.usuarios=E.usuarios;n.empresa=E.empresa;n.copia=E.copia;E=n}
     guardar();ir({v:'recorrida'},true);avisar('Listo.')}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-a]');if(!b||b.disabled)return;const d=b.dataset;if(d.ir)ir(d.id?{v:d.ir,id:d.id}:{v:d.ir});else if(Object.hasOwn(A,d.a))Promise.resolve().then(()=>A[d.a](d)).catch(()=>avisar('Algo salió mal. Probá de nuevo.'))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir],[data-a]');if(!b||b.disabled)return;const d=b.dataset;if(d.ir)ir(d.id?{v:d.ir,id:d.id}:{v:d.ir});else if(!puede(d.a))avisar('Ese permiso no lo tiene este usuario.');else if(Object.hasOwn(A,d.a))Promise.resolve().then(()=>A[d.a](d)).catch(()=>avisar('Algo salió mal. Probá de nuevo.'))});
 let td;const guardarLuego=()=>{clearTimeout(td);td=setTimeout(()=>{td=0;guardar()},250)};const yaMismo=()=>{if(td){clearTimeout(td);td=0;guardar()}};
 addEventListener('pagehide',yaMismo);document.addEventListener('visibilitychange',()=>document.hidden&&yaMismo());
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
@@ -485,6 +544,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
   if(d.ck){const q=bEq(V.id,d.ck);q.ok=q.ok.filter(c=>c!=t.value);if(t.checked)q.ok.push(t.value);guardar()}
   else if(d.et){const q=equipo(d.et);q.num=prox(q.lugar,t.value);q.tipo=t.value;const b=E.borradores[q.lugar]?.eq[q.id];if(b)b.ok=[];guardar();pintar()}
+  else if(d.ur){const u=E.usuarios.find(u=>u.id==d.ur);if(ultimoJefe(u)&&t.value!='jefe'){t.value='jefe';return avisar('Tiene que quedar al menos un jefe activo.')}u.rol=t.value;guardar();pintar();avisar(u.nombre+' ahora es: '+ROLES[u.rol].nom.toLowerCase()+'.')}
   else if(t.id=='lf'){lugar(V.id).frec=t.value;guardar()}else if(t.id=='mo'){mesO=t.value;pintar()}else if(t.id=='rl'){rn.l=t.value;rn.e='';pintar()}else if(t.id=='re')rn.e=t.value;
   else if(d.foto&&t.files[0]){const i=V.id;try{const f=await achicar(t.files[0],720,'image/jpeg');bEq(i,d.foto).foto=f;if(!guardar())bEq(i,d.foto).foto='';pintar()}catch{error('No se pudo leer esa foto. Probá con otra.')}}
   else if(t.id=='cf'&&t.files[0]){let n;try{if(t.files[0].size>3e7)throw Error('El archivo es demasiado grande.');let j;try{j=JSON.parse(await t.files[0].text())}catch{throw Error('El archivo está dañado o no es una copia.')}n=sanear(j);

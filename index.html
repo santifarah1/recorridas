@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FzdJg2FQEEz9wPoeIfez1Sk/jTuuaDlsWy2GcLcq/FY=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-74IaxCLKTEEpfRCMtZstQMstiTsI0/vW/wU/ZyGqCEE=' 'sha256-l8/xU8l2XyW1uvtpOPMyOfuY8yEXWeGqVv+aUYbIFkk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -30,7 +30,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 input,textarea,select{width:100%;min-height:48px;padding:var(--s3);border:1px solid var(--borde);border-radius:var(--r1);background:var(--fondo)}
 textarea{resize:vertical;line-height:1.5}input[type=file]{padding:var(--s2);border-style:dashed}
 :focus-visible{outline:3px solid var(--enlace);outline-offset:2px}
-main:focus,main:focus-visible{outline:0}
+main:focus,main:focus-visible,#it:focus,#it:focus-visible{outline:0}
 [hidden]{display:none!important}
 /* 3. Estructura */
 #app{max-width:760px;margin:auto}
@@ -59,6 +59,9 @@ nav [aria-current]{background:var(--marca);color:#fff}nav [aria-current] svg{fil
 #toast{position:fixed;z-index:9;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--texto);color:var(--fondo);border-radius:var(--r2);padding:var(--s3) var(--s4);font-weight:600}#toast:empty{display:none}
 dialog{border:0;border-radius:var(--r3);padding:var(--s5);width:min(440px,calc(100vw - 32px));background:var(--fondo);color:var(--texto)}dialog::backdrop{background:rgba(8,14,28,.6)}dialog p{margin:var(--s3) 0 var(--s5)}
 @media(hover:hover) and (pointer:fine){.it:hover,.tr:hover{background:var(--hund)}.b:hover{filter:brightness(1.08)}.lk:hover{text-decoration:underline}nav button:hover{text-decoration:underline}}
+/* Ventanita para instalar */
+#ins{margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;overflow:auto;border-radius:var(--r3) var(--r3) 0 0;padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom))}#ins h2{display:flex;gap:var(--s3);align-items:center}#ins h2 svg{width:44px;height:44px;flex:none}#ins[open]{animation:sube .25s ease-out}@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.pasos{list-style:none;counter-reset:p;padding:0;margin:var(--s4) 0}.pasos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--linea)}.pasos li::before{content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--suave);display:grid;place-items:center;font-weight:800}.pasos svg{width:40px;height:40px;padding:8px;border-radius:var(--r1);background:var(--hund);fill:none;stroke:var(--enlace);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Tablero */
 .cab{background:var(--marca);color:#fff;padding:var(--s5) max(var(--s4),env(safe-area-inset-right)) var(--s5) max(var(--s4),env(safe-area-inset-left))}
 .cab .top{display:flex;justify-content:space-between;align-items:end;gap:var(--s3)}.cab .top b{font-size:var(--t-3xl);line-height:.9;font-weight:800;white-space:nowrap}.cab .top b small{font-size:var(--t-lg);font-weight:500}.cab p{font-size:var(--t-sm);margin-top:var(--s1)}
@@ -117,6 +120,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--enlace);font
 <div id="app"><header class="cab" id="cab"></header><main id="v" tabindex="-1"></main></div>
 <div id="toast" role="status"></div>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="pila"><button class="b" id="dsi"></button><button class="b s" id="dno">Cancelar</button></div></dialog>
+<dialog id="ins" aria-labelledby="it"><h2 id="it" tabindex="-1" autofocus><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1746d1"/><g fill="#fff"><rect x="12" y="12" width="18" height="18" rx="4"/><rect x="34" y="12" width="18" height="18" rx="4" opacity=".4"/><rect x="12" y="34" width="18" height="18" rx="4" opacity=".4"/></g><rect x="34" y="34" width="18" height="18" rx="4" fill="#ff8a4c"/></svg>Poné la app en tu celular</h2><p style="margin:12px 0 0">Así la abrís tocando un ícono, sin buscar el link.</p><div id="ic"></div><div class="pila"><button class="b" data-a="instalar" id="ib" hidden>Instalar</button><button class="b s" data-a="insLuego">Ahora no</button><button class="lk" style="justify-self:center" data-a="insNunca">No mostrar más</button></div></dialog>
 <noscript>Esta página necesita JavaScript para funcionar.</noscript>
 <script>
 "use strict";
@@ -214,6 +218,26 @@ const bEq=(i,e)=>borr(i).eq[e]??={estado:'',nota:'',foto:'',ok:[]};
 const empezada=i=>{const b=E.borradores[i];return!!b&&(!!b.edita||!!b.trabajos||Object.values(b.eq).some(q=>q.estado||q.ok.length))};
 const todos=i=>lugar(i).frec=='mes'&&borr(i).tipos.includes('Mantenimiento');
 
+/* ===== Instalar en el celular ===== */
+const UA=navigator.userAgent,CEL=/iPhone|iPod|iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'iphone':/Android/.test(UA)?'android':'';
+const instalada=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const IC={comp:'<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>',mas:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',pun:'<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>',ray:'<path d="M4 6h16M4 12h16M4 18h16"/>',ok:'<path d="M5 12l5 5 9-10"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
+const paso=(t,i)=>`<li><span>${t}</span><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></li>`;
+function pasos(c){
+  const dentro=/FBAN|FBAV|Instagram|; wv\)/.test(UA);
+  if(c=='iphone')return`<ol class="pasos">${dentro?paso('Abrí este link en <strong>Safari</strong>','web'):''}${paso('Tocá <strong>Compartir</strong>. Si no lo ves, está dentro de los tres puntos','comp')}${paso('Bajá y elegí <strong>Agregar a inicio</strong>','mas')}${paso('Tocá <strong>Agregar</strong>','ok')}</ol><p class="sm" style="margin:0 0 16px">Hacelo antes de cargar visitas: en iPhone, lo que cargás en Safari no pasa al ícono.</p>`;
+  if(/SamsungBrowser/.test(UA))return`<ol class="pasos">${paso('Tocá las <strong>tres rayas</strong> de abajo','ray')}${paso('Elegí <strong>Agregar página a</strong> y después <strong>Pantalla de inicio</strong>','mas')}${paso('Tocá <strong>Agregar</strong>','ok')}</ol>`;
+  return`<ol class="pasos">${dentro?paso('Abrí este link en <strong>Chrome</strong>','web'):''}${paso('Tocá los <strong>tres puntos</strong> del navegador','pun')}${paso('Elegí <strong>Agregar a la pantalla principal</strong> o <strong>Instalar app</strong>','mas')}${paso('Confirmá tocando <strong>Instalar</strong> o <strong>Agregar</strong>','ok')}</ol>`;
+}
+let pedido=null;const VI=CLAVE+'-aviso-instalar';
+/* En Android, si el navegador lo permite, alcanza con un botón y no hacen falta los pasos. */
+function verInstalar(){const b=$('#ib');b.hidden=!pedido;$('#ic').innerHTML=pedido?'<div style="height:16px"></div>':pasos(CEL)}
+function ofrecer(){let v='';try{v=localStorage.getItem(VI)||''}catch{}if(!CEL||instalada()||v=='nunca'||(v&&dias(v)<7))return;verInstalar();const d=$('#ins');if(!d.open)d.showModal()}
+const recordar=v=>{try{localStorage.setItem(VI,v)}catch{}};
+addEventListener('beforeinstallprompt',e=>{if(!CEL)return;e.preventDefault();pedido=e;if($('#ins').open)verInstalar();if(V.v=='instalar')pintar()});
+addEventListener('appinstalled',()=>{pedido=null;recordar('nunca');if($('#ins').open)$('#ins').close();avisar('Listo. Ya tenés el ícono en el celular.')});
+$('#ins').addEventListener('cancel',()=>recordar(iso()));
+
 /* ===== 4. Pantallas ===== */
 let V={v:matchMedia('(min-width:960px)').matches?'oficina':'recorrida'},fil='faltan',bus='',busO='',soloF=false,mesO=mes(iso()),nuevas=new Set,recien=new Set,quitado=null,previa=null,rn={l:'',e:'',t:''};
 const volver=(t,o)=>`<button class="lk" data-ir="${o.v}" ${o.id?`data-id="${o.id}"`:''}>Volver a ${t}</button>`;
@@ -301,7 +325,8 @@ pegar(){return volver('lugares',{v:'lugares'})+`<h1>Pegar una lista</h1><p style
 controles(){return volver('ajustes',{v:'ajustes'})+`<h1>Tipos y controles</h1><p style="margin-top:8px">Escribí un control por renglón. Los cambios valen para las próximas visitas; las ya cargadas no se modifican.</p><div class="eqs">${E.tipos.map(t=>`<section class="eq"><label class="cp" for="tn-${t.id}" style="margin-top:0">Tipo de equipo</label><input type="text" id="tn-${t.id}" data-tn="${t.id}" maxlength="60" value="${x(t.nom)}"><label class="cp" for="tc-${t.id}">Controles</label><textarea id="tc-${t.id}" data-tc="${t.id}" rows="${Math.max(3,t.ctl.length+1)}">${x(t.ctl.join('\n'))}</textarea></section>`).join('')}</div><section class="eq campos"><label class="cp" for="tnu" style="margin-top:0">Agregar un tipo</label><input type="text" id="tnu" maxlength="60" placeholder="Ej.: cortina de aire"><p class="err" id="err" role="alert"></p><button class="b s" style="margin-top:8px" data-a="tipoN">Agregar tipo</button></section>`},
 copia(){const kb=Math.round(JSON.stringify(E).length/1024),pc=Math.min(100,Math.round(kb/50));return volver('ajustes',{v:'ajustes'})+`<h1>Copia de seguridad</h1><p style="margin-top:8px">Por ahora los datos están solo en este dispositivo. Si se pierde, se rompe o se borran los datos del navegador, la copia es lo único que los recupera.</p><div class="pila sec"><button class="b" data-a="bajarC">Descargar copia</button><p class="sm">Guardala en un lugar privado: tiene los nombres y las fotos.</p></div><section class="sec"><h2>Recuperar una copia</h2><p>Reemplaza todo lo que hay cargado acá.</p><label class="cp" for="cf">Archivo de la copia</label><input type="file" id="cf" accept=".json,application/json"><p class="err" id="err" role="alert"></p></section><section class="sec"><h2>Espacio usado</h2><p>${pc}% del lugar que da el navegador${pc>70?'. <span class="al">Queda poco: hacé una copia.</span>':'.'}</p><div class="bar"><i style="width:${pc}%"></i></div></section>`},
 borrar(){return volver('ajustes',{v:'ajustes'})+`<h1>Limpiar datos</h1><div class="pila sec"><h2>Empezar de cero</h2><p>Borra lugares, equipos, visitas y roturas. Quedan los tipos de equipo y los controles.</p><button class="b p" data-a="limpiar" data-k="todo">Borrar todo y cargar mis lugares</button></div><div class="pila sec"><h2>Solo visitas y roturas</h2><p>Quedan los lugares y sus equipos.</p><button class="b p" data-a="limpiar" data-k="visitas">Borrar visitas y roturas</button></div><div class="pila sec"><h2>Datos de ejemplo</h2><p>Reemplaza todo por los datos inventados, para mostrar la app.</p><button class="b p" data-a="limpiar" data-k="ejemplo">Volver al ejemplo</button></div>`},
-instalar(){return volver('ajustes',{v:'ajustes'})+`<h1>Poner la app en el celular</h1><section class="sec"><h2>Android</h2><ol style="padding-left:24px"><li>Abrí este link en Chrome.</li><li>Tocá los tres puntos de arriba.</li><li>Elegí Agregar a la pantalla principal.</li></ol></section><section class="sec"><h2>iPhone</h2><ol style="padding-left:24px"><li>Abrí este link en Safari.</li><li>Tocá Compartir, el cuadrado con la flecha.</li><li>Elegí Agregar a inicio.</li></ol></section>`}
+instalar(){const a='<section class="sec"><h2>Android</h2>'+pasos('android')+'</section>',i='<section class="sec"><h2>iPhone</h2>'+pasos('iphone')+'</section>';
+  return volver('ajustes',{v:'ajustes'})+`<h1>Poner la app en el celular</h1>${instalada()?'<p class="nota" style="margin-top:16px">Ya la estás usando desde el ícono.</p>':(pedido?'<button class="b" style="margin-top:16px" data-a="instalar">Instalar</button>':'')+(CEL=='iphone'?i:CEL?a:'<p style="margin-top:8px">Abrí este mismo link desde el celular y seguí los pasos.</p>'+a+i)}`}
 };
 function listas(){
   if(V.v=='recorrida'&&$('#lis')){const q=norm(bus);$('#lis').innerHTML=mensuales().filter(l=>(fil=='todas'||(fil=='hechas')==!!hecha(l.id))&&norm(l.num+' '+full(l)).includes(q)).map(filaL).join('')||`<p class="nota">${bus?'No hay lugares que coincidan con la búsqueda.':fil=='faltan'?'No falta ninguno. Terminaron la recorrida.':'Todavía no hay ninguno.'}</p>`}
@@ -369,6 +394,8 @@ const altaEq=(l,t)=>E.equipos.push({id:uid(),lugar:l,tipo:t,num:prox(l,t),ubic:'
 const altaL=(nombre,sede)=>{const l={id:uid(),num:1+Math.max(0,...activos().map(l=>l.num)),nombre,sede,frec:'mes',activo:true};E.lugares.push(l);return l};
 function quitar(e){e.activo=false;quitado=e.id;guardar();pintar(true)}
 const A={
+  async instalar(){const p=pedido;if(!p)return;pedido=null;$('#ins').close();p.prompt();const r=await p.userChoice;recordar(r.outcome=='accepted'?'nunca':iso());if(V.v=='instalar')pintar()},
+  insLuego(){recordar(iso());$('#ins').close()},insNunca(){recordar('nunca');$('#ins').close();avisar('Los pasos quedan en Ajustes.')},
   fil(d){fil=d.k;pintar()},soloF(){soloF=!soloF;pintar()},
   abrir(d){ir({v:hecha(d.id)?'lugar':'visita',id:d.id})},
   tipoV(d){const b=borr(V.id);b.tipos=VISITA.filter(t=>(t==d.k)!=b.tipos.includes(t));guardar();pintar()},
@@ -437,7 +464,7 @@ addEventListener('storage',e=>{if(e.key!=CLAVE||!e.newValue)return;let n;try{n=s
   if(nv.length&&nv.length<5)for(const v of nv){nuevas.add(v.id);recien.add(v.lugar);avisar(full(lugar(v.lugar))+': '+v.quien+' cargó una visita.')}
   const f=document.activeElement;if(f&&/^(busO|busD?)$/.test(f.id)||!f?.matches?.('input,textarea,select'))if(!$('#dlg').open){const id=f?.id,y=scrollY;pintar();scrollTo(0,y);if(/^bus/.test(id))$('#'+id)?.focus()}});
 /* ===== 7. Arranque ===== */
-history.replaceState(V,'');pintar();
+history.replaceState(V,'');pintar();setTimeout(ofrecer,900);
 try{navigator.storage?.persist?.()}catch{}
 if('serviceWorker'in navigator&&isSecureContext&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
